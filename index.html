@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>Барнхаус VDOM 71.10 м² — Интерактивный 3D-тур (Intera Studio)</title>
-<meta property="og:title" content="Барнхаус VDOM 71.10 м² — Интерактивный 3D-тур" />
-<meta property="og:description" content="2 этажа + второй свет + терраса 16.95 м². 29 открывающихся элементов, смена фасада и отделки, размеры, эргономика, электрика, сантехника и живая смета." />
+<title>Intera 3D Engine — Барнхаус VDOM 71.10 м² · Интерактивный 3D-тур</title>
+<meta property="og:title" content="Intera 3D Engine — Барнхаус VDOM 71.10 м² · Интерактивный 3D-тур" />
+<meta property="og:description" content="Собственный 3D-движок Intera (Интерра). 2 этажа + второй свет + терраса 16.95 м², запечённый Cycles AO, живая замена мебели по 7 слотам, 29 интерактивов, размеры, эргономика и смета." />
 <meta property="og:type" content="website" />
-<meta property="og:image" content="https://petteam5646-oss.github.io/barnhouse-vdom-3d/sculta_check.png" />
+<meta property="og:image" content="https://petteam5646-oss.github.io/barnhouse-vdom-3d/preview_og.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <style>
   :root {
     --bg: #ece8e0;
-    --panel: rgba(252, 250, 246, 0.87);
+    --panel: rgba(252, 250, 246, 0.88);
     --ink: #1e1c19;
     --muted: #6c655c;
     --border: rgba(30, 28, 25, 0.11);
@@ -20,7 +20,7 @@
     --warn: #b45309;
     --danger: #b91c1c;
     --ok: #15803d;
-    --shadow: 0 12px 32px rgba(28, 23, 18, 0.12);
+    --shadow: 0 12px 32px rgba(28, 23, 18, 0.14);
     --radius: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -52,18 +52,22 @@
   }
   .top-bar > * { pointer-events: auto; }
   .brand-card {
-    display: flex; align-items: center; gap: 12px;
+    display: flex; align-items: center; gap: 11px;
     background: var(--panel); backdrop-filter: blur(14px);
     border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 9px 14px; box-shadow: var(--shadow);
+    padding: 8px 13px; box-shadow: var(--shadow);
   }
   .brand-dot {
     width: 30px; height: 30px; border-radius: 9px;
-    background: linear-gradient(135deg, #272b30 0%, #3d5a47 100%);
+    background: linear-gradient(135deg, #24292e 0%, #3d5a47 100%);
     color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px;
   }
-  .brand-title { font-size: 13.5px; font-weight: 700; line-height: 1.2; }
+  .brand-title { font-size: 13.5px; font-weight: 700; line-height: 1.2; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .engine-pill { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: linear-gradient(135deg, #24292e 0%, #3d5a47 100%); color: #fff; }
   .brand-sub { font-size: 11px; color: var(--muted); }
+  .loader-brand { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(61,90,71,0.10); border: 1px solid rgba(61,90,71,0.22); font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: #2d4436; text-transform: uppercase; }
+  .intera-watermark { position: fixed; bottom: 72px; right: 16px; z-index: 26; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; background: rgba(25, 24, 22, 0.80); color: #f8f5ef; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.14); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; box-shadow: 0 6px 18px rgba(0,0,0,0.18); pointer-events: none; }
+  .intera-watermark .w-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px rgba(74,222,128,0.8); }
 
   .layers-bar {
     display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
@@ -82,13 +86,13 @@
   .btn.active-warn { background: var(--danger); color: #fff; }
   .btn.active-blue { background: #1d4ed8; color: #fff; }
   .btn.active-teal { background: #0f766e; color: #fff; }
-  .btn-outline { border: 1px solid var(--border); background: rgba(255,255,255,0.65); }
+  .btn-outline { border: 1px solid var(--border); background: rgba(255,255,255,0.68); }
   .btn-primary { background: var(--accent); color: #fff; }
   .btn-primary:hover { background: #2f4738; }
   .sep { width: 1px; height: 20px; background: var(--border); margin: 0 2px; }
 
   .right-dock {
-    position: fixed; top: 76px; right: 16px; width: 292px; max-height: calc(100vh - 156px);
+    position: fixed; top: 74px; right: 16px; width: 304px; max-height: calc(100dvh - 156px);
     z-index: 28; display: flex; flex-direction: column; gap: 10px; pointer-events: none;
   }
   .right-dock > * { pointer-events: auto; }
@@ -107,12 +111,47 @@
   .swatch-label span { color: var(--muted); font-weight: 500; }
   .swatches { display: flex; gap: 7px; flex-wrap: wrap; }
   .swatch {
-    width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
-    border: 2px solid rgba(255,255,255,0.9); box-shadow: 0 0 0 1px rgba(0,0,0,0.18);
+    width: 27px; height: 27px; border-radius: 50%; cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.92); box-shadow: 0 0 0 1px rgba(0,0,0,0.18);
     transition: transform 0.14s ease, box-shadow 0.14s ease;
   }
   .swatch:hover { transform: scale(1.1); }
   .swatch.selected { box-shadow: 0 0 0 2.5px var(--accent); transform: scale(1.08); }
+
+  .pill-row { display: flex; gap: 5px; flex-wrap: wrap; }
+  .pill-opt {
+    padding: 5px 9px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+    border: 1px solid var(--border); background: rgba(255,255,255,0.72); color: var(--ink);
+  }
+  .pill-opt.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Live Furniture Swap Sheet (Desktop: right card, Mobile: sleek bottom sheet!) */
+  .swap-sheet {
+    position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
+    width: min(760px, calc(100vw - 24px)); z-index: 35;
+    background: rgba(252, 250, 246, 0.95); backdrop-filter: blur(18px);
+    border: 1px solid var(--border); border-radius: 16px;
+    padding: 13px 15px; box-shadow: 0 18px 48px rgba(20, 16, 12, 0.22);
+    display: none;
+  }
+  .swap-sheet.open { display: block; }
+  .swap-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+  .swap-head h3 { font-size: 13.5px; font-weight: 700; }
+  .swap-head small { font-size: 11px; color: var(--muted); display: block; }
+  .swap-carousel { display: flex; gap: 9px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .swap-item {
+    min-width: 165px; flex: 0 0 165px; border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 10px; background: #fff; cursor: pointer; transition: all 0.15s ease;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .swap-item:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .swap-item.selected { border-color: var(--accent); background: rgba(61,90,71,0.07); box-shadow: 0 4px 12px rgba(61,90,71,0.16); }
+  .swap-item .s-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); font-weight: 700; }
+  .swap-item .s-name { font-size: 12px; font-weight: 700; line-height: 1.25; }
+  .swap-item .s-dims { font-size: 10.5px; color: var(--muted); }
+  .swap-item .s-price { font-size: 11.5px; font-weight: 700; margin-top: 2px; display: flex; justify-content: space-between; align-items: center; }
+  .swap-badge-ok { font-size: 10px; color: var(--ok); font-weight: 700; }
+  .swap-slot-tabs { display: flex; gap: 5px; margin-bottom: 9px; overflow-x: auto; }
 
   .ergo-card { border-left: 4px solid var(--danger); display: none; }
   .ergo-card.visible { display: block; }
@@ -132,9 +171,9 @@
   .measure-pill .v { font-size: 12.5px; font-weight: 700; margin-top: 1px; }
 
   .bottom-bar {
-    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 30;
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 30;
     display: flex; align-items: center; gap: 5px; flex-wrap: nowrap;
-    max-width: calc(100vw - 32px); overflow-x: auto;
+    max-width: calc(100vw - 28px); overflow-x: auto;
     background: var(--panel); backdrop-filter: blur(14px);
     border: 1px solid var(--border); border-radius: 16px;
     padding: 7px 10px; box-shadow: var(--shadow);
@@ -160,10 +199,7 @@
     box-shadow: 0 24px 64px rgba(0,0,0,0.28); max-width: 860px; width: 100%;
     max-height: 86vh; display: flex; flex-direction: column; overflow: hidden;
   }
-  .modal-head {
-    padding: 16px 20px; border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  }
+  .modal-head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .modal-head h2 { font-size: 16px; font-weight: 700; }
   .modal-body { padding: 18px 20px; overflow-y: auto; }
   table.bom { width: 100%; border-collapse: collapse; font-size: 12.5px; }
@@ -199,14 +235,13 @@
   #loader-sub { font-size: 11.5px; color: var(--muted); }
 
   .hint-pill {
-    position: fixed; bottom: 72px; left: 16px; z-index: 25;
+    position: fixed; bottom: 70px; left: 16px; z-index: 25;
     background: var(--panel); backdrop-filter: blur(12px);
     border: 1px solid var(--border); border-radius: 11px;
     padding: 7px 11px; font-size: 11.5px; color: var(--muted); box-shadow: var(--shadow);
   }
   .hint-pill b { color: var(--ink); }
 
-  /* Mobile / Tablet Responsive Layout */
   @media (max-width: 820px) {
     .top-bar { top: 8px; left: 8px; right: 8px; flex-direction: column; align-items: stretch; gap: 6px; }
     .brand-card { padding: 7px 11px; gap: 9px; }
@@ -216,23 +251,24 @@
     .layers-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 5px; gap: 4px; scrollbar-width: none; }
     .layers-bar::-webkit-scrollbar { display: none; }
     .btn { padding: 6px 9px; font-size: 11.5px; }
-    .right-dock { top: 108px; right: 8px; left: 8px; width: auto; max-height: calc(100vh - 180px); }
+    .right-dock { top: 108px; right: 8px; left: 8px; width: auto; max-height: calc(100dvh - 180px); }
     .bottom-bar { bottom: 10px; left: 8px; right: 8px; transform: none; max-width: none; padding: 6px 8px; gap: 4px; scrollbar-width: none; }
     .bottom-bar::-webkit-scrollbar { display: none; }
+    .swap-sheet { bottom: 60px; padding: 11px 12px; }
+    .swap-item { min-width: 148px; flex: 0 0 148px; }
     .hint-pill { display: none; }
+    .intera-watermark { bottom: 62px; right: 8px; font-size: 10px; padding: 4px 9px; }
     .modal-backdrop { padding: 10px; }
-    .modal-head { padding: 12px 14px; flex-wrap: wrap; }
-    .modal-body { padding: 12px 14px; }
-    table.bom { font-size: 11px; }
   }
 </style>
 </head>
 <body>
 
 <div id="loader">
+  <div class="loader-brand">✦ Intera · Собственный 3D-движок</div>
   <div class="spinner"></div>
-  <div id="loader-status">Загрузка Барнхауса VDOM 71.10 м²…</div>
-  <div id="loader-sub">Фальцевая кровля 35° • 2 этажа + второй свет • CC0 3D-мебель • PBR • HDRI</div>
+  <div id="loader-status">Загрузка Барнхауса VDOM (Intera 3D Engine)…</div>
+  <div id="loader-sub">Собственный 3D-движок Intera • Cycles AO • GroundedSkybox • Каталог мебели Live-Swap • 29 интерактивов</div>
 </div>
 
 <div id="viewport"></div>
@@ -241,26 +277,41 @@
 
 <div class="top-bar">
   <div class="brand-card">
-    <div class="brand-dot">B</div>
+    <div class="brand-dot">I</div>
     <div>
-      <div class="brand-title">Барнхаус VDOM · 71.10 м² (+ терраса 16.95 м²)</div>
-      <div class="brand-sub" id="open-counter">29 интерактивов · Открыто: 0</div>
+      <div class="brand-title"><span>Intera</span> <span class="engine-pill">Наш 3D-движок</span> <span style="font-weight:600;color:var(--muted)">· Барнхаус VDOM 71.10 м²</span></div>
+      <div class="brand-sub" id="open-counter">Собственный 3D-движок Intera · 29 интерактивов · Клик по мебели = замена</div>
     </div>
   </div>
 
   <div class="layers-bar">
-    <button class="btn" id="btn-layer-dims" title="Размеры комнат, дома и клик по мебели">📐 Размеры</button>
-    <button class="btn" id="btn-layer-ergo" title="Живая проверка зазора кухни и обеденного стола">⚠️ Эргономика</button>
-    <button class="btn" id="btn-layer-elec" title="Электрика 1 и 2 этажа + террасы к щитку (ПУЭ 7.1)">⚡ Электрика</button>
-    <button class="btn" id="btn-layer-plumb" title="ХВС, ГВС и канализация от стояка к кухне и санузлу">🚰 Сантехника</button>
+    <button class="btn btn-primary" id="btn-catalog" title="Открыть каталог для живой замены диванов, кроватей, кресел и столов">🪑 Каталог мебели</button>
+    <div class="sep"></div>
+    <button class="btn" id="btn-layer-dims">📐 Размеры</button>
+    <button class="btn" id="btn-layer-ergo">⚠️ Эргономика</button>
+    <button class="btn" id="btn-layer-elec">⚡ Электрика</button>
+    <button class="btn" id="btn-layer-plumb">🚰 Сантехника</button>
     <div class="sep"></div>
     <button class="btn btn-outline" id="btn-mode-light">☀️ День</button>
     <button class="btn btn-outline" id="btn-cut-mode">🏠 Срез: Авто</button>
     <div class="sep"></div>
     <button class="btn btn-outline" id="btn-bom">🧾 Смета</button>
     <button class="btn btn-outline" id="btn-gallery">📐 Чертежи</button>
-    <button class="btn btn-outline" id="btn-toggle-dock" title="Скрыть/показать панель материалов">🎨</button>
+    <button class="btn btn-outline" id="btn-toggle-dock" title="Отделка и фасады">🎨</button>
   </div>
+</div>
+
+<!-- Live Furniture Swap Bottom Sheet -->
+<div class="swap-sheet" id="swap-sheet">
+  <div class="swap-head">
+    <div>
+      <h3 id="swap-title">🪑 Каталог мебели — Живая замена в 3D</h3>
+      <small id="swap-sub">Выберите слот и модель — она сразу встанет в комнату с пересчётом сметы и эргономики</small>
+    </div>
+    <button class="btn btn-outline" id="btn-close-swap">✕ Закрыть</button>
+  </div>
+  <div class="swap-slot-tabs" id="swap-slot-tabs"></div>
+  <div class="swap-carousel" id="swap-carousel"></div>
 </div>
 
 <div class="right-dock" id="right-dock">
@@ -270,9 +321,7 @@
       <span id="ergo-badge-status">ПРОВЕРКА</span>
     </div>
     <div class="ergo-metric bad" id="ergo-mm-readout">—</div>
-    <div class="ergo-desc" id="ergo-desc">
-      Откройте нижние дверцы кухни под окном, чтобы проверить зазор до стульев обеденного стола.
-    </div>
+    <div class="ergo-desc" id="ergo-desc">Откройте нижние дверцы кухни под окном для проверки зазора до стульев.</div>
     <div class="ergo-actions">
       <button class="btn btn-outline" id="btn-test-kitchen">🚪 Открыть / закрыть фасады кухни</button>
       <button class="btn btn-primary" id="btn-optimize-dining">✨ Оптимизировать расстановку стола</button>
@@ -295,26 +344,35 @@
 
   <div class="card" id="materials-card">
     <div class="card-title">
-      <span>Отделка и фасад (PBR)</span>
+      <span>Отделка и корпусная мебель</span>
       <span style="font-size:10px;color:var(--accent)">Live + Смета</span>
     </div>
 
     <div class="swatch-group">
-      <div class="swatch-label">Фасад и кровля <span id="lbl-facade">Графит RAL 7024 + Сосна</span></div>
-      <div class="swatches" id="sw-facade">
-        <div class="swatch selected" data-val="graphite_pine" data-name="Графит RAL 7024 + Сосна" style="background:linear-gradient(135deg,#2d3136 50%,#c8a272 50%)"></div>
-        <div class="swatch" data-val="black_larch" data-name="Чёрный RAL 9005 + Лиственница" style="background:linear-gradient(135deg,#18191b 50%,#b27b4b 50%)"></div>
-        <div class="swatch" data-val="moss_oak" data-name="Сканди-мох + Светлый дуб" style="background:linear-gradient(135deg,#3b473e 50%,#d8be98 50%)"></div>
+      <div class="swatch-label">Тип фасадов кухни и шкафов <span id="lbl-fstyle">Гладкий Gola</span></div>
+      <div class="pill-row" id="sw-facade-style">
+        <button class="pill-opt selected" data-val="flat" data-name="Гладкий Gola">Гладкий</button>
+        <button class="pill-opt" data-val="fluted" data-name="Рифлёный (реечный)">Рифлёный</button>
+        <button class="pill-opt" data-val="shaker" data-name="Рамочный (Shaker)">Рамочный</button>
       </div>
     </div>
 
     <div class="swatch-group">
-      <div class="swatch-label">Фасады кухни <span id="lbl-kitchen">Шалфей матовый</span></div>
+      <div class="swatch-label">Цвет фасадов кухни <span id="lbl-kitchen">Шалфей матовый</span></div>
       <div class="swatches" id="sw-kitchen">
         <div class="swatch selected" data-val="sage" data-name="Шалфей матовый" style="background:#7d8c78"></div>
         <div class="swatch" data-val="cashmere" data-name="Тёплый кашемир" style="background:#d8cfc4"></div>
         <div class="swatch" data-val="oak" data-name="Шпон дуба" style="background:#c4a682"></div>
         <div class="swatch" data-val="graphite" data-name="Графит сатин" style="background:#3e4144"></div>
+      </div>
+    </div>
+
+    <div class="swatch-group">
+      <div class="swatch-label">Фасад и кровля дома <span id="lbl-facade">Графит + Сосна</span></div>
+      <div class="swatches" id="sw-facade">
+        <div class="swatch selected" data-val="graphite_pine" data-name="Графит + Сосна" style="background:linear-gradient(135deg,#2d3136 50%,#c8a272 50%)"></div>
+        <div class="swatch" data-val="black_larch" data-name="Чёрный + Лиственница" style="background:linear-gradient(135deg,#18191b 50%,#b27b4b 50%)"></div>
+        <div class="swatch" data-val="moss_oak" data-name="Сканди-мох + Дуб" style="background:linear-gradient(135deg,#3b473e 50%,#d8be98 50%)"></div>
       </div>
     </div>
 
@@ -335,26 +393,27 @@
 </div>
 
 <div class="hint-pill">
-  <b>Клик по дверям / шкафам / духовке / выходу на террасу / щитку</b> — открыть · <b>ЛКМ</b> вращать · <b>ПКМ</b> сдвиг
+  <b>Intera 3D Engine:</b> клик по дивану / кровати / креслу / столу — заменить модель · клик по дверцам — открыть
 </div>
+<div class="intera-watermark"><span class="w-dot"></span><span>Intera · Собственный 3D-движок</span></div>
 
 <div class="bottom-bar">
   <button class="btn active" data-cam="ext_terrace">🏡 Экстерьер (терраса)</button>
-  <button class="btn" data-cam="ext_entry">🚪 Экстерьер (вход)</button>
-  <button class="btn" data-cam="cut_l2">🔪 Разрез 2 эт.</button>
-  <button class="btn" data-cam="cut_l1">🔪 Разрез 1 эт.</button>
+  <button class="btn" data-cam="ext_entry">🚪 Вход</button>
   <button class="btn" data-cam="living">🛋️ Гостиная (2-й свет)</button>
   <button class="btn" data-cam="kitchen">🍳 Кухня</button>
   <button class="btn" data-cam="mansard">🛏️ Мансарда</button>
   <button class="btn" data-cam="room04">🛌 Комната 04</button>
   <button class="btn" data-cam="bath">🚿 Санузел</button>
+  <button class="btn" data-cam="cut_l2">🔪 Разрез 2 эт.</button>
+  <button class="btn" data-cam="cut_l1">🔪 Разрез 1 эт.</button>
   <button class="btn" data-cam="top">🗺️ План</button>
 </div>
 
 <div class="modal-backdrop" id="modal-bom">
   <div class="modal">
     <div class="modal-head">
-      <h2>🧾 Живая смета — Барнхаус VDOM 71.10 м² + террасы 19.65 м²</h2>
+      <h2>🧾 Живая смета Intera 3D Engine — Барнхаус VDOM 71.10 м²</h2>
       <button class="btn btn-outline" id="close-bom">Закрыть ✕</button>
     </div>
     <div class="modal-body" id="bom-content"></div>
@@ -364,14 +423,18 @@
 <div class="modal-backdrop" id="modal-gallery">
   <div class="modal">
     <div class="modal-head">
-      <h2>📐 Планировки и чертежи Барнхауса VDOM 71.10 м²</h2>
+      <h2>📐 Рендер Cycles и планировки Барнхауса VDOM</h2>
       <div style="display:flex;gap:8px;">
-        <a class="btn btn-primary" href="./docs/barnhouse_vdom.pdf" target="_blank">📄 Открыть PDF-чертежи</a>
+        <a class="btn btn-primary" href="./docs/barnhouse_vdom.pdf" target="_blank">📄 PDF-чертежи</a>
         <button class="btn btn-outline" id="close-gallery">Закрыть ✕</button>
       </div>
     </div>
     <div class="modal-body">
       <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="./preview_og.jpg" alt="Cycles Beauty Render" onclick="window.open(this.src,'_blank')" />
+          <div class="cap">Рендер экстерьера Blender Cycles (превью Telegram)</div>
+        </div>
         <div class="gallery-item">
           <img src="./docs/barnhouse_plan_L1_final.png" alt="План 1 этажа" onclick="window.open(this.src,'_blank')" />
           <div class="cap">План 1-го этажа (47.12 м²) с размерами</div>
@@ -379,10 +442,6 @@
         <div class="gallery-item">
           <img src="./docs/barnhouse_plan_L2_final.png" alt="План мансарды" onclick="window.open(this.src,'_blank')" />
           <div class="cap">План мансарды (24.09 м²): спальня 07 + антресоль 06</div>
-        </div>
-        <div class="gallery-item">
-          <img src="./sculta_check.png" alt="Фасады Sculta" onclick="window.open(this.src,'_blank')" />
-          <div class="cap">Архитектурные проекции (фальцевая кровля 35°)</div>
         </div>
       </div>
     </div>
@@ -403,6 +462,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { GroundedSkybox } from 'three/addons/objects/GroundedSkybox.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
@@ -410,138 +470,167 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 // ============================================================================
-// 1. RENDERER, SCENE, SITE GROUNDING & STUDIO POST-PROCESSING
+// 1. RENDERER, ADAPTIVE HORIZONTAL FOV & STUDIO POST-PROCESSING
 // ============================================================================
 const container = document.getElementById('viewport');
 const labelsLayer = document.getElementById('labels-layer');
 const tooltip = document.getElementById('tooltip');
-
 const isMobile = window.innerWidth <= 820;
-if (isMobile) {
-  document.getElementById('right-dock').style.display = 'none';
-}
+if (isMobile) document.getElementById('right-dock').style.display = 'none';
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.NeutralToneMapping;
-renderer.toneMappingExposure = 1.04;
+renderer.toneMapping = THREE.AgXToneMapping || THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.02;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 container.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xe6e4de);
 
-const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.05, 140);
-camera.position.set(-4.8, 5.4, -17.2);
+// Adaptive Vertical FOV so portrait smartphones keep a comfortable wide horizontal FOV (~68-72 deg)!
+function calcAdaptiveVFov(targetHFovDeg, aspect) {
+  const hRad = THREE.MathUtils.degToRad(targetHFovDeg);
+  const vRad = 2 * Math.atan(Math.tan(hRad / 2) / Math.max(0.45, aspect));
+  return THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(vRad), 40, 74);
+}
+
+const camera = new THREE.PerspectiveCamera(
+  calcAdaptiveVFov(66, window.innerWidth / window.innerHeight),
+  window.innerWidth / window.innerHeight,
+  0.05,
+  160
+);
+camera.position.set(-4.6, 2.25, -16.4);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.065;
-controls.target.set(3.85, 2.2, -5.0);
+controls.target.set(3.85, 2.20, -5.2);
 controls.maxPolarAngle = Math.PI * 0.495;
 controls.minDistance = 0.6;
 controls.maxDistance = 36;
 
-// Architectural Meadow Site Grounding + Gravel Perimeter Apron (sits flush at Y=-0.452)
+// Site Grounding: Shadow-catcher plane over GroundedSkybox + natural stepping-stone walkway
 const siteGroup = new THREE.Group();
-const lawnGeo = new THREE.CircleGeometry(48, 64);
-const lawnMat = new THREE.MeshStandardMaterial({ color: 0x798c66, roughness: 0.96, metalness: 0.0 });
-const lawnMesh = new THREE.Mesh(lawnGeo, lawnMat);
-lawnMesh.rotation.x = -Math.PI / 2;
-lawnMesh.position.set(3.85, -0.454, -4.5);
-lawnMesh.receiveShadow = true;
-siteGroup.add(lawnMesh);
+const shadowCatcher = new THREE.Mesh(
+  new THREE.PlaneGeometry(60, 60),
+  new THREE.ShadowMaterial({ opacity: 0.36 })
+);
+shadowCatcher.rotation.x = -Math.PI / 2;
+shadowCatcher.position.set(3.85, -0.452, -4.5);
+shadowCatcher.receiveShadow = true;
+siteGroup.add(shadowCatcher);
+
+// Textured gravel border apron around Barnhouse foundation
+const gravelTexCanvas = document.createElement('canvas');
+gravelTexCanvas.width = 256; gravelTexCanvas.height = 256;
+const gctx = gravelTexCanvas.getContext('2d');
+gctx.fillStyle = '#aba69c';
+gctx.fillRect(0, 0, 256, 256);
+for (let i = 0; i < 4500; i++) {
+  const v = 135 + Math.floor(Math.random() * 60);
+  gctx.fillStyle = `rgb(${v},${v-3},${v-8})`;
+  gctx.fillRect(Math.random() * 256, Math.random() * 256, 2 + Math.random() * 2, 2 + Math.random() * 2);
+}
+const gravelTex = new THREE.CanvasTexture(gravelTexCanvas);
+gravelTex.wrapS = gravelTex.wrapT = THREE.RepeatWrapping;
+gravelTex.repeat.set(9, 14);
+gravelTex.colorSpace = THREE.SRGBColorSpace;
 
 const gravelApron = new THREE.Mesh(
-  new THREE.BoxGeometry(10.6, 0.04, 15.8),
-  new THREE.MeshStandardMaterial({ color: 0xbcb6aa, roughness: 0.94, metalness: 0.0 })
+  new THREE.BoxGeometry(9.6, 0.03, 14.8),
+  new THREE.MeshStandardMaterial({ map: gravelTex, roughness: 0.96, metalness: 0.0 })
 );
-gravelApron.position.set(3.85, -0.445, -4.85);
+gravelApron.position.set(3.85, -0.448, -4.90);
 gravelApron.receiveShadow = true;
 siteGroup.add(gravelApron);
+
+// Modern concrete stepping stones leading to South Entry Porch
+const stoneMat = new THREE.MeshStandardMaterial({ color: 0xc5c0b6, roughness: 0.88, metalness: 0.0 });
+for (let i = 0; i < 5; i++) {
+  const st = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.04, 0.56), stoneMat);
+  st.position.set(3.18, -0.435, 2.35 + i * 0.78);
+  st.receiveShadow = true;
+  st.castShadow = true;
+  siteGroup.add(st);
+}
 scene.add(siteGroup);
 
-// Post-processing: Render -> Subtle GTAO -> Evening-only Bloom -> Output
+// Post-processing: Render -> Desktop subtle GTAO -> Evening-only Bloom -> Output
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 
 const gtaoPass = new GTAOPass(scene, camera, window.innerWidth, window.innerHeight);
 gtaoPass.output = GTAOPass.OUTPUT.Default;
-gtaoPass.updateGtaoMaterial({
-  radius: 0.36, distanceExponent: 1.6, thickness: 0.68, scale: 1.05, samples: isMobile ? 6 : 12, distanceFallOff: 0.85,
-});
-gtaoPass.blendIntensity = 0.44;
+gtaoPass.updateGtaoMaterial({ radius: 0.30, distanceExponent: 1.5, thickness: 0.55, scale: 1.0, samples: 10, distanceFallOff: 0.85 });
+gtaoPass.blendIntensity = 0.28; // Gentle because baked Cycles AO handles all major architectural corners!
 if (!isMobile) composer.addPass(gtaoPass);
 
 const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.0, 0.45, 0.88);
+bloomPass.enabled = false; // Strictly disabled in daytime so zero wasted GPU passes!
 composer.addPass(bloomPass);
 composer.addPass(new OutputPass());
 
 // ============================================================================
-// 2. HDRI + ARCHITECTURAL SUNLIGHT + PRACTICAL WARM LIGHTS (L1 + MANSARD + TERRACE)
+// 2. ARCHITECTURAL STUDIO LIGHTING (NO SHADOW-LESS FILL LIGHTS!)
+//    Real sun + baked Cycles AO (uv1) + GroundedSkybox + Evening practical LEDs
 // ============================================================================
-let dayEnvTex = null;
-let dayBgTex = null;
+let dayEnvTex = null, dayBgTex = null, skyboxMesh = null;
 const pmrem = new THREE.PMREMGenerator(renderer);
 pmrem.compileEquirectangularShader();
 
-const sunLight = new THREE.DirectionalLight(0xfff4e2, 2.45);
+const sunLight = new THREE.DirectionalLight(0xfff4e0, 2.85);
 sunLight.position.set(-9.5, 13.5, -14.5);
 sunLight.target.position.set(3.85, 1.2, -4.5);
 sunLight.castShadow = true;
 sunLight.shadow.mapSize.set(2048, 2048);
-sunLight.shadow.camera.left = -12;
-sunLight.shadow.camera.right = 12;
-sunLight.shadow.camera.top = 12;
-sunLight.shadow.camera.bottom = -12;
+sunLight.shadow.camera.left = -13;
+sunLight.shadow.camera.right = 13;
+sunLight.shadow.camera.top = 13;
+sunLight.shadow.camera.bottom = -13;
 sunLight.shadow.camera.near = 1.0;
-sunLight.shadow.camera.far = 38.0;
+sunLight.shadow.camera.far = 42.0;
 sunLight.shadow.bias = -0.00035;
 sunLight.shadow.normalBias = 0.015;
-scene.add(sunLight);
-scene.add(sunLight.target);
+scene.add(sunLight, sunLight.target);
 
-const southFillLight = new THREE.DirectionalLight(0xeef5ff, 0.56);
-southFillLight.position.set(14.0, 7.5, 9.5);
-southFillLight.target.position.set(3.85, 1.5, -4.0);
-scene.add(southFillLight);
-scene.add(southFillLight.target);
-
+// Practical interior/terrace warm lights: ZERO in daytime (real window light falloff!), warm cozy glow in Evening!
 const practicalLights = [];
 function addPracticalLight(x, y, z, color, dayI, eveI, dist = 6.5) {
-  const pl = new THREE.PointLight(color, dayI, dist, 1.75);
+  const pl = new THREE.PointLight(color, dayI, dist, 1.8);
   pl.position.set(x, y, z);
   pl.userData = { dayI, eveI };
   scene.add(pl);
   practicalLights.push(pl);
   return pl;
 }
-addPracticalLight(5.45, 4.35, -6.00, 0xffd7a0, 0.25, 3.2, 8.5);  // Living double-height chandelier
-addPracticalLight(4.42, 1.72, -7.12, 0xffcc88, 0.14, 1.4, 4.5);  // Living floor lamp
-const diningLight = addPracticalLight(2.32, 1.85, -5.88, 0xffd8a4, 0.24, 2.4, 6.2); // Dining pendants
-addPracticalLight(1.32, 1.44, -3.95, 0xffdca8, 0.16, 1.3, 3.5);  // Kitchen LED strip
-addPracticalLight(5.80, 2.35, -1.75, 0xffd8a4, 0.20, 1.7, 5.0);  // Room 04 bedroom
-addPracticalLight(1.22, 2.35, -1.95, 0xfff0da, 0.25, 1.5, 4.2);  // Bathroom 03
-addPracticalLight(3.18, 2.35, -1.60, 0xffe4be, 0.18, 1.4, 4.5);  // Entry & Hall
-addPracticalLight(3.85, 5.20, -2.15, 0xffd7a0, 0.22, 2.6, 7.5);  // Mansard Master Bedroom chandelier
-addPracticalLight(3.85, 2.55, -9.15, 0xffcc84, 0.05, 2.4, 7.0);  // North Terrace warm evening glow!
-addPracticalLight(3.18, 2.45, 0.65,  0xffcc84, 0.05, 1.6, 5.0);  // South Entry Porch sconce!
+addPracticalLight(5.45, 4.35, -6.00, 0xffd7a0, 0.0, 3.2, 8.5);  // Living double-height chandelier
+addPracticalLight(4.90, 1.64, -7.12, 0xffcc88, 0.0, 1.5, 4.5);  // Living arc floor lamp
+const diningLight = addPracticalLight(2.32, 1.85, -5.88, 0xffd8a4, 0.0, 2.4, 6.2); // Dining pendants
+addPracticalLight(1.32, 1.44, -3.95, 0xffdca8, 0.0, 1.4, 3.5);  // Kitchen LED strip
+addPracticalLight(5.80, 2.35, -1.75, 0xffd8a4, 0.0, 1.8, 5.0);  // Room 04
+addPracticalLight(1.22, 2.35, -1.95, 0xfff0da, 0.25, 1.6, 4.2); // Bathroom (small window)
+addPracticalLight(3.18, 2.35, -1.60, 0xffe4be, 0.18, 1.5, 4.5); // Entry/Hall (interior core)
+addPracticalLight(3.85, 5.20, -2.15, 0xffd7a0, 0.0, 2.6, 7.5);  // Mansard chandelier
+addPracticalLight(3.85, 2.55, -9.15, 0xffcc84, 0.0, 2.5, 7.2);  // North Terrace sconce
+addPracticalLight(3.18, 2.45, 0.65,  0xffcc84, 0.0, 1.7, 5.0);  // South Entry sconce
 
 // ============================================================================
-// 3. REAL SCANNED CC0 PBR TEXTURES + WORLD-BOX UVS
+// 3. REAL SCANNED PBR TEXTURES + PROCEDURAL PLANKEN / FLUTED / SHAKER NORMAL MAPS
+//    + CYCLES BAKED AO MAP (uv1 = TEXCOORD_1) + SOFT CONTACT SHADOW DECAL!
 // ============================================================================
 const texLoader = new THREE.TextureLoader();
 const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
 
-function loadPbrSet(folder, repeatScale = 1.0) {
+function loadPbrSet(folder, repeatScale = 1.0, loadArm = false) {
   const base = `./assets/textures/${folder}/`;
   const setup = (file, isSRGB) => {
     const t = texLoader.load(base + file);
-    t.wrapS = THREE.RepeatWrapping;
-    t.wrapT = THREE.RepeatWrapping;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.repeat.set(repeatScale, repeatScale);
     t.anisotropy = maxAniso;
     if (isSRGB) t.colorSpace = THREE.SRGBColorSpace;
@@ -551,24 +640,119 @@ function loadPbrSet(folder, repeatScale = 1.0) {
     map: setup('diff.jpg', true),
     normalMap: setup('nor.jpg', false),
     roughnessMap: setup('rough.jpg', false),
+    armMap: loadArm ? setup('arm.jpg', false) : null,
   };
 }
 
+// Calibrated real-world texture repeats (per Opus + Astra audit!)
 const PBR = {
-  herringbone: loadPbrSet('herringbone_parquet', 0.72),
-  clay: loadPbrSet('clay_plaster', 0.42),
-  marble: loadPbrSet('marble_01', 0.65),
-  terrazzo: loadPbrSet('terrazzo_tiles', 0.80),
-  oak: loadPbrSet('oak_veneer_01', 0.85),
-  walnut: loadPbrSet('american_walnut_veneer', 0.85),
-  boucle: loadPbrSet('wool_boucle', 1.85),
-  linen: loadPbrSet('rough_linen', 1.65),
+  herringbone: loadPbrSet('herringbone_parquet', 1.18, true),
+  clay:        loadPbrSet('clay_plaster', 0.85),
+  marble:      loadPbrSet('marble_01', 0.85),
+  terrazzo:    loadPbrSet('terrazzo_tiles', 1.10),
+  oak:         loadPbrSet('oak_veneer_01', 1.05),
+  walnut:      loadPbrSet('american_walnut_veneer', 1.05),
+  boucle:      loadPbrSet('wool_boucle', 2.40),
+  linen:       loadPbrSet('rough_linen', 2.20),
 };
 
-function generateWorldBoxUVs(mesh, scalePerMeter = 1.0) {
-  let geom = mesh.geometry;
+// Baked Cycles Ambient Occlusion Atlas (applied on uv1 = channel 1!)
+const bakedAoTex = texLoader.load('./ao_baked.jpg');
+bakedAoTex.flipY = false;
+bakedAoTex.channel = 1;
+bakedAoTex.colorSpace = THREE.NoColorSpace;
+
+// Soft radial Contact Shadow texture placed gently under every piece of furniture (0ms GPU on mobile!)
+function createContactShadowTex() {
+  const c = document.createElement('canvas');
+  c.width = 128; c.height = 128;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(64, 64, 14, 64, 64, 62);
+  g.addColorStop(0, 'rgba(18, 15, 12, 0.42)');
+  g.addColorStop(0.55, 'rgba(18, 15, 12, 0.22)');
+  g.addColorStop(1, 'rgba(18, 15, 12, 0.0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+const contactShadowTex = createContactShadowTex();
+
+function addContactShadow(wrapper, w, d) {
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(w * 1.18, d * 1.18),
+    new THREE.MeshBasicMaterial({ map: contactShadowTex, transparent: true, depthWrite: false, opacity: 0.72 })
+  );
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.y = 0.004;
+  mesh.name = '__contact_shadow';
+  wrapper.add(mesh);
+}
+
+// Procedural Vertical Planken Timber Siding Texture (140mm boards + 10mm dark shadow gaps + subtle board tone variation!)
+function createPlankenTextures() {
+  const w = 512, h = 512, boards = 7;
+  const diffC = document.createElement('canvas'); diffC.width = w; diffC.height = h;
+  const dctx = diffC.getContext('2d');
+  const bumpC = document.createElement('canvas'); bumpC.width = w; bumpC.height = h;
+  const bctx = bumpC.getContext('2d');
+  const bw = w / boards;
+  const shades = ['#d6b384', '#cba574', '#dcba8d', '#c7a06f', '#d4b080', '#cfa876', '#d8b688'];
+  for (let i = 0; i < boards; i++) {
+    const x0 = Math.floor(i * bw);
+    dctx.fillStyle = shades[i % shades.length];
+    dctx.fillRect(x0, 0, Math.ceil(bw), h);
+    // Fine vertical wood grain lines
+    for (let g = 0; g < 60; g++) {
+      dctx.fillStyle = g % 2 ? 'rgba(90,58,28,0.06)' : 'rgba(255,240,215,0.06)';
+      dctx.fillRect(x0 + Math.random() * (bw - 5), 0, 1 + Math.random() * 2, h);
+    }
+    // Deep shadow gap between planks (10mm shadow seam)
+    dctx.fillStyle = '#5a432b';
+    dctx.fillRect(x0, 0, 5, h);
+    bctx.fillStyle = '#dcdcdc';
+    bctx.fillRect(x0, 0, Math.ceil(bw), h);
+    bctx.fillStyle = '#181818';
+    bctx.fillRect(x0, 0, 5, h);
+  }
+  const map = new THREE.CanvasTexture(diffC);
+  map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(1.05, 0.55); map.anisotropy = maxAniso; map.colorSpace = THREE.SRGBColorSpace;
+  const bumpMap = new THREE.CanvasTexture(bumpC);
+  bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping; bumpMap.repeat.set(1.05, 0.55); bumpMap.anisotropy = maxAniso;
+  return { map, bumpMap };
+}
+const PLANKEN = createPlankenTextures();
+
+// Procedural Cabinet Facade Relief Maps (Fluted vertical ribs + Shaker framed panel!)
+function createFacadeReliefMaps() {
+  // 1. Fluted (реечный/рифлёный фасад)
+  const fc = document.createElement('canvas'); fc.width = 256; fc.height = 256;
+  const fctx = fc.getContext('2d');
+  for (let x = 0; x < 256; x++) {
+    const v = Math.round(128 + 120 * Math.sin((x / 256) * Math.PI * 2 * 16));
+    fctx.fillStyle = `rgb(${v},${v},${v})`;
+    fctx.fillRect(x, 0, 1, 256);
+  }
+  const flutedBump = new THREE.CanvasTexture(fc);
+  flutedBump.wrapS = flutedBump.wrapT = THREE.RepeatWrapping;
+  flutedBump.repeat.set(1.6, 1.0);
+
+  // 2. Shaker (рамочная неоклассика)
+  const sc = document.createElement('canvas'); sc.width = 256; sc.height = 256;
+  const sctx = sc.getContext('2d');
+  sctx.fillStyle = '#ececec'; sctx.fillRect(0, 0, 256, 256);
+  sctx.fillStyle = '#686868'; sctx.fillRect(26, 26, 204, 204);
+  sctx.strokeStyle = '#333333'; sctx.lineWidth = 6; sctx.strokeRect(26, 26, 204, 204);
+  const shakerBump = new THREE.CanvasTexture(sc);
+  shakerBump.wrapS = shakerBump.wrapT = THREE.ClampToEdgeWrapping;
+  return { flutedBump, shakerBump };
+}
+const FACADE_RELIEF = createFacadeReliefMaps();
+
+// Generate metric World-Box UVs ONLY on UV0 while PRESERVING Blender's baked UV1 (TEXCOORD_1)!!
+function generateWorldBoxUV0PreserveUV1(mesh, scalePerMeter = 1.0) {
+  const geom = mesh.geometry;
   if (!geom || !geom.attributes.position) return;
-  if (geom.index) { geom = geom.toNonIndexed(); mesh.geometry = geom; }
+  // IMPORTANT: Do NOT call toNonIndexed() blindly if uv1 exists — compute planar UV0 directly per vertex!
   mesh.updateWorldMatrix(true, false);
   const pos = geom.attributes.position;
   let norm = geom.attributes.normal;
@@ -592,101 +776,109 @@ function generateWorldBoxUVs(mesh, scalePerMeter = 1.0) {
 
 const matBuckets = {
   kitchenFront: [],
+  wardrobeFront: [],
   floorMain: [],
   seamMetal: [],
   pineFacade: [],
   emissiveLeds: [],
 };
 
-function upgradeScultaMaterial(mesh) {
+function upgradeArchMaterial(mesh) {
   const m = mesh.material;
   if (!m) return;
   const name = (m.name || '').toLowerCase();
+  const hasBakedAO = !!(mesh.geometry && mesh.geometry.attributes.uv1);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
-  generateWorldBoxUVs(mesh, 1.0);
+
+  // Generate UV0 cleanly while preserving Blender's baked UV1!
+  generateWorldBoxUV0PreserveUV1(mesh, 1.0);
+
+  const aoProps = hasBakedAO ? { aoMap: bakedAoTex, aoMapIntensity: 0.78 } : {};
 
   if (name === 'oak_floor') {
     const nm = new THREE.MeshStandardMaterial({
       name, map: PBR.herringbone.map, normalMap: PBR.herringbone.normalMap,
-      normalScale: new THREE.Vector2(0.42, 0.42),
-      roughnessMap: PBR.herringbone.roughnessMap, roughness: 0.60, metalness: 0.0,
-      color: new THREE.Color(0xf6efe6),
+      normalScale: new THREE.Vector2(0.38, 0.38),
+      roughnessMap: PBR.herringbone.roughnessMap, roughness: 0.38, metalness: 0.0,
+      color: new THREE.Color(0xf6efe6), ...aoProps,
     });
     mesh.material = nm;
     matBuckets.floorMain.push(nm);
   } else if (name === 'plaster_warm' || name === 'plaster_interior') {
     mesh.material = new THREE.MeshStandardMaterial({
       name, map: PBR.clay.map, normalMap: PBR.clay.normalMap,
-      normalScale: new THREE.Vector2(0.20, 0.20),
-      roughnessMap: PBR.clay.roughnessMap, roughness: 0.90, metalness: 0.0,
-      color: new THREE.Color(0xf5f1e9),
+      normalScale: new THREE.Vector2(0.18, 0.18),
+      roughnessMap: PBR.clay.roughnessMap, roughness: 0.88, metalness: 0.0,
+      color: new THREE.Color(0xf6f2ea), ...aoProps,
+    });
+  } else if (name === 'ceiling_plaster') {
+    mesh.material = new THREE.MeshStandardMaterial({
+      name, color: new THREE.Color(0xf8f6f2), roughness: 0.90, metalness: 0.0, ...aoProps,
     });
   } else if (name === 'seam_metal') {
+    // Painted matte architectural steel — dielectric, NOT chrome!
     const nm = new THREE.MeshStandardMaterial({
-      name, color: new THREE.Color(0x2d3238), metalness: 0.62, roughness: 0.36,
+      name, color: new THREE.Color(0x2b3036), metalness: 0.08, roughness: 0.50,
     });
     mesh.material = nm;
     matBuckets.seamMetal.push(nm);
-  } else if (name === 'pine_facade' || name === 'deck_wood') {
+  } else if (name === 'pine_facade') {
+    // Vertical Planken timber boards with real shadow gaps!
     const nm = new THREE.MeshStandardMaterial({
-      name, map: PBR.oak.map, normalMap: PBR.oak.normalMap,
-      normalScale: new THREE.Vector2(0.45, 0.45),
-      roughnessMap: PBR.oak.roughnessMap, roughness: name === 'deck_wood' ? 0.68 : 0.58, metalness: 0.0,
-      color: new THREE.Color(name === 'deck_wood' ? 0xcfa87c : 0xe0be90),
+      name, map: PLANKEN.map, bumpMap: PLANKEN.bumpMap, bumpScale: 0.018,
+      roughness: 0.62, metalness: 0.0, color: new THREE.Color(0xf2e4cf), ...aoProps,
     });
     mesh.material = nm;
-    if (name === 'pine_facade') matBuckets.pineFacade.push(nm);
+    matBuckets.pineFacade.push(nm);
+  } else if (name === 'deck_wood') {
+    mesh.material = new THREE.MeshStandardMaterial({
+      name, map: PBR.oak.map, normalMap: PBR.oak.normalMap, normalScale: new THREE.Vector2(0.42, 0.42),
+      roughnessMap: PBR.oak.roughnessMap, roughness: 0.66, metalness: 0.0,
+      color: new THREE.Color(0xc89f72),
+    });
   } else if (name === 'marble_stone' || name === 'marble_tile') {
     mesh.material = new THREE.MeshPhysicalMaterial({
-      name, map: PBR.marble.map, normalMap: PBR.marble.normalMap,
-      normalScale: new THREE.Vector2(0.24, 0.24),
-      roughnessMap: PBR.marble.roughnessMap, roughness: 0.30, metalness: 0.0,
-      clearcoat: 0.28, clearcoatRoughness: 0.18, color: new THREE.Color(0xfaf8f5),
+      name, map: PBR.marble.map, normalMap: PBR.marble.normalMap, normalScale: new THREE.Vector2(0.22, 0.22),
+      roughnessMap: PBR.marble.roughnessMap, roughness: 0.28, metalness: 0.0,
+      clearcoat: 0.30, clearcoatRoughness: 0.16, color: new THREE.Color(0xfaf8f5), ...aoProps,
     });
   } else if (name === 'terrazzo_tile') {
     mesh.material = new THREE.MeshStandardMaterial({
-      name, map: PBR.terrazzo.map, normalMap: PBR.terrazzo.normalMap,
-      normalScale: new THREE.Vector2(0.30, 0.30),
-      roughnessMap: PBR.terrazzo.roughnessMap, roughness: 0.48, metalness: 0.0,
-      color: new THREE.Color(0xf4f1eb),
+      name, map: PBR.terrazzo.map, normalMap: PBR.terrazzo.normalMap, normalScale: new THREE.Vector2(0.28, 0.28),
+      roughnessMap: PBR.terrazzo.roughnessMap, roughness: 0.46, metalness: 0.0,
+      color: new THREE.Color(0xf4f1eb), ...aoProps,
     });
   } else if (name === 'warm_oak') {
     mesh.material = new THREE.MeshStandardMaterial({
-      name, map: PBR.oak.map, normalMap: PBR.oak.normalMap,
-      normalScale: new THREE.Vector2(0.32, 0.32),
-      roughnessMap: PBR.oak.roughnessMap, roughness: 0.48, metalness: 0.0,
+      name, map: PBR.oak.map, normalMap: PBR.oak.normalMap, normalScale: new THREE.Vector2(0.30, 0.30),
+      roughnessMap: PBR.oak.roughnessMap, roughness: 0.46, metalness: 0.0,
       color: new THREE.Color(0xefdcb9),
     });
   } else if (name === 'walnut') {
     mesh.material = new THREE.MeshStandardMaterial({
-      name, map: PBR.walnut.map, normalMap: PBR.walnut.normalMap,
-      normalScale: new THREE.Vector2(0.35, 0.35),
-      roughnessMap: PBR.walnut.roughnessMap, roughness: 0.46, metalness: 0.0,
+      name, map: PBR.walnut.map, normalMap: PBR.walnut.normalMap, normalScale: new THREE.Vector2(0.34, 0.34),
+      roughnessMap: PBR.walnut.roughnessMap, roughness: 0.44, metalness: 0.0,
       color: new THREE.Color(0xd2b395),
     });
   } else if (name === 'kitchen_front') {
     const nm = new THREE.MeshPhysicalMaterial({
       name, color: new THREE.Color(0x7d8c78), roughness: 0.42, metalness: 0.0,
-      clearcoat: 0.12, clearcoatRoughness: 0.35,
+      clearcoat: 0.10, clearcoatRoughness: 0.35, bumpScale: 0.012,
     });
     mesh.material = nm;
     matBuckets.kitchenFront.push(nm);
+  } else if (name === 'matte_taupe') {
+    const nm = new THREE.MeshPhysicalMaterial({
+      name, color: new THREE.Color(0xd2ccc1), roughness: 0.52, metalness: 0.0, bumpScale: 0.012,
+    });
+    mesh.material = nm;
+    matBuckets.wardrobeFront.push(nm);
   } else if (name === 'boucle_rug') {
     mesh.material = new THREE.MeshPhysicalMaterial({
-      name, map: PBR.boucle.map, normalMap: PBR.boucle.normalMap,
-      normalScale: new THREE.Vector2(0.65, 0.65),
-      roughness: 0.94, metalness: 0.0,
-      sheen: 0.72, sheenRoughness: 0.85, sheenColor: new THREE.Color(0xfffaf0),
+      name, map: PBR.boucle.map, normalMap: PBR.boucle.normalMap, normalScale: new THREE.Vector2(0.65, 0.65),
+      roughness: 0.94, metalness: 0.0, sheen: 0.72, sheenRoughness: 0.85, sheenColor: new THREE.Color(0xfffaf0),
       color: new THREE.Color(0xf0ebe1),
-    });
-  } else if (name === 'linen_oat' || name === 'cotton_white' || name === 'terracotta') {
-    const tint = name === 'terracotta' ? 0xb87052 : (name === 'cotton_white' ? 0xfaf8f5 : 0xf2ede4);
-    mesh.material = new THREE.MeshPhysicalMaterial({
-      name, map: PBR.linen.map, normalMap: PBR.linen.normalMap,
-      normalScale: new THREE.Vector2(0.45, 0.45),
-      roughness: 0.92, metalness: 0.0, sheen: 0.55, sheenRoughness: 0.82,
-      color: new THREE.Color(tint),
     });
   } else if (name === 'ceramic_white') {
     mesh.material = new THREE.MeshPhysicalMaterial({
@@ -696,7 +888,7 @@ function upgradeScultaMaterial(mesh) {
     mesh.material = new THREE.MeshPhysicalMaterial({
       name, color: new THREE.Color(0xdcebf5), roughness: 0.05, metalness: 0.0,
       transparent: true, opacity: name === 'window_glass' ? 0.20 : 0.28,
-      reflectivity: 0.9, depthWrite: false,
+      reflectivity: 0.92, depthWrite: false,
     });
     mesh.castShadow = false;
   } else if (name === 'mirror_glass') {
@@ -723,7 +915,7 @@ function upgradeScultaMaterial(mesh) {
 }
 
 // ============================================================================
-// 4. ALL 29 INTERACTIVE ELEMENTS (L1 + MANSARD + PATIO TERRACE DOOR!)
+// 4. INTERACTIVE ELEMENTS REGISTRY (ALL 29 act_* NODES + GLAZED PATIO DOOR!)
 // ============================================================================
 const RU_LABELS = {
   entry_door: 'Входная дверь ДВ-1Л (1000 мм)',
@@ -736,54 +928,60 @@ const RU_LABELS = {
   electro_panel_door: 'Электрощиток ⚡ (24 мод., ПУЭ 7.1)',
   fridge_door: 'Дверь холодильника',
   fridge_freezer: 'Морозильная камера',
-  kitchen_sink_L: 'Левая дверца мойки (под окном ОК-3)',
-  kitchen_sink_R: 'Правая дверца мойки (под окном ОК-3)',
-  kitchen_west_end: 'Торцевой шкаф кухни (у окна)',
-  oven_door: 'Дверца духового шкафа (откидная 82°)',
+  kitchen_sink_L: 'Левая дверца мойки',
+  kitchen_sink_R: 'Правая дверца мойки',
+  kitchen_west_end: 'Торцевой шкаф кухни',
+  oven_door: 'Дверца духового шкафа (82°)',
   kitchen_drawer_top: 'Верхний ящик кухни',
   kitchen_drawer_mid: 'Средний ящик кухни',
   kitchen_drawer_bot: 'Нижний ящик кухни',
-  kitchen_upper_L: 'Верхний шкаф кухни (левый)',
-  kitchen_upper_R: 'Верхний шкаф кухни (правый)',
+  kitchen_upper_L: 'Верхний шкаф кухни Л',
+  kitchen_upper_R: 'Верхний шкаф кухни П',
   tv_drawer_L: 'ТВ-тумба — левый ящик',
   tv_drawer_R: 'ТВ-тумба — правый ящик',
-  bath_vanity_L: 'Тумба санузла — левая дверца',
-  bath_vanity_R: 'Тумба санузла — правая дверца',
-  entry_wardrobe_L: 'Шкаф прихожей — левая створка',
-  entry_wardrobe_R: 'Шкаф прихожей — правая створка',
-  r04_wardrobe_L: 'Шкаф комнаты 04 — левая створка',
-  r04_wardrobe_R: 'Шкаф комнаты 04 — правая створка',
-  l2_wardrobe_L: 'Гардероб мансарды — левая створка',
-  l2_wardrobe_R: 'Гардероб мансарды — правая створка',
+  bath_vanity_L: 'Тумба санузла Л',
+  bath_vanity_R: 'Тумба санузла П',
+  entry_wardrobe_L: 'Шкаф прихожей Л',
+  entry_wardrobe_R: 'Шкаф прихожей П',
+  r04_wardrobe_L: 'Шкаф комнаты 04 Л',
+  r04_wardrobe_R: 'Шкаф комнаты 04 П',
+  l2_wardrobe_L: 'Гардероб мансарды Л',
+  l2_wardrobe_R: 'Гардероб мансарды П',
 };
 
 const interactives = [];
-let kitchenSinkDoorR = null;
-let kitchenSinkDoorL = null;
-let electroPanelInteractive = null;
+let kitchenSinkDoorR = null, kitchenSinkDoorL = null, electroPanelInteractive = null;
 
 function registerActNode(node) {
   const m = node.name.match(/^act_(hinge_P|hinge_N|hinge_R|tilt_X|tilt_NX|slide_pz|slide_nz|slide_nx)_(\d+)__(.+)$/);
   if (!m) return;
   const [, mode, valStr, key] = m;
-  const val = Number(valStr);
   const item = {
-    node, mode, val, key,
+    node, mode, val: Number(valStr), key,
     title: RU_LABELS[key] || key,
     isOpen: false, progress: 0, target: 0,
-    basePos: node.position.clone(),
-    baseRot: node.rotation.clone(),
+    basePos: node.position.clone(), baseRot: node.rotation.clone(),
   };
   interactives.push(item);
   if (key === 'kitchen_sink_R') kitchenSinkDoorR = item;
   if (key === 'kitchen_sink_L') kitchenSinkDoorL = item;
   if (key === 'electro_panel_door') electroPanelInteractive = item;
+
+  // Add real glass pane inside opening patio door (fixes empty-frame bug!)
+  if (key === 'patio_door') {
+    const pane = new THREE.Mesh(
+      new THREE.BoxGeometry(0.96, 1.86, 0.02),
+      new THREE.MeshPhysicalMaterial({ color: 0xdcebf5, roughness: 0.04, transparent: true, opacity: 0.22, depthWrite: false })
+    );
+    pane.position.set(-0.56, 1.02, 0.03);
+    node.add(pane);
+  }
+
   node.traverse((ch) => { if (ch.isMesh) ch.userData.interactive = item; });
 }
 
 function updateInteractiveTransform(it) {
-  const p = it.progress;
-  const rad = THREE.MathUtils.degToRad(it.val);
+  const p = it.progress, rad = THREE.MathUtils.degToRad(it.val);
   if (it.mode === 'hinge_P' || it.mode === 'hinge_R') it.node.rotation.y = it.baseRot.y + rad * p;
   else if (it.mode === 'hinge_N') it.node.rotation.y = it.baseRot.y - rad * p;
   else if (it.mode === 'tilt_X') it.node.rotation.x = it.baseRot.x + rad * p;
@@ -795,11 +993,11 @@ function updateInteractiveTransform(it) {
 
 function updateOpenCounter() {
   const openCount = interactives.filter((i) => i.isOpen).length;
-  document.getElementById('open-counter').textContent = `${interactives.length} интерактивов · Открыто: ${openCount}`;
+  document.getElementById('open-counter').textContent = `Собственный 3D-движок Intera · ${interactives.length} интерактивов · Открыто: ${openCount}`;
 }
 
 // ============================================================================
-// 5. STRUCTURAL LEVEL CUTAWAY GROUPS & CC0 HERO MODELS
+// 5. LIVE FURNITURE CATALOG (SOFT + CASEWORK MODELS) & ON-DEMAND SWAP ENGINE!
 // ============================================================================
 const gltfLoader = new GLTFLoader();
 let scultaLevel1 = null, scultaLevel2 = null, scultaRoof = null;
@@ -811,6 +1009,47 @@ scene.add(level2Extras, roofExtras, diningGroup);
 const diningAnim = { offsetX: 0, targetX: 0, optimized: false };
 let westDiningChairs = [];
 
+// Catalog SKU definitions (lazy-loaded on demand — 0 overhead until clicked!)
+const CATALOG = {
+  sofa: [
+    { id: 'sofa_japandi_boucle', url: './catalog/blender/sofa_japandi_boucle.glb?v=2', name: 'Диван «Облако» букле', style: 'Japandi', targetWidth: 2.22, rotOffset: 0, price: 165000, dimsText: '2220 × 860 × 760 мм', contactW: 2.20, contactD: 0.88 },
+    { id: 'sofa_03',             url: './assets/models/sofa_03/sofa_03_1k.gltf',   name: 'Диван Классик 3-мест.', style: 'Сканди',  targetWidth: 2.20, rotOffset: 0, price: 138000, dimsText: '2200 × 800 × 920 мм', contactW: 2.18, contactD: 0.82 },
+    { id: 'Sofa_01',             url: './catalog/models/Sofa_01/Sofa_01_1k.gltf',  name: 'Диван Мид-Сенчури',     style: 'Модерн',  targetWidth: 2.18, rotOffset: 0, price: 152000, dimsText: '2180 × 900 × 840 мм', contactW: 2.15, contactD: 0.90 },
+    { id: 'sofa_02',             url: './catalog/models/sofa_02/sofa_02_1k.gltf',  name: 'Диван Лофт Комфорт',    style: 'Лофт',    targetWidth: 2.20, rotOffset: Math.PI, price: 144000, dimsText: '2200 × 940 × 800 мм', contactW: 2.18, contactD: 0.94 },
+  ],
+  armchair: [
+    { id: 'mid_century_lounge_chair', url: './catalog/models/mid_century_lounge_chair/mid_century_lounge_chair_1k.gltf', name: 'Кресло Mid-Century Lounge', style: 'Дизайнерское', targetHeight: 0.78, rotOffset: 0, price: 64000, dimsText: '700 × 800 × 780 мм', contactW: 0.74, contactD: 0.80 },
+    { id: 'modern_arm_chair_01',      url: './catalog/models/modern_arm_chair_01/modern_arm_chair_01_1k.gltf',           name: 'Кресло Модерн Текстиль',    style: 'Минимализм',   targetHeight: 0.82, rotOffset: 0, price: 48000, dimsText: '660 × 780 × 820 мм', contactW: 0.70, contactD: 0.78 },
+    { id: 'ArmChair_01',              url: './assets/models/ArmChair_01/ArmChair_01_1k.gltf',                            name: 'Кресло Сканди',             style: 'Сканди',       targetHeight: 0.84, rotOffset: 0, price: 42000, dimsText: '680 × 630 × 840 мм', contactW: 0.70, contactD: 0.65 },
+    { id: 'GreenChair_01',            url: './catalog/models/GreenChair_01/GreenChair_01_1k.gltf',                       name: 'Кресло Велюр Акцент',       style: 'Классика',     targetHeight: 0.86, rotOffset: 0, price: 54000, dimsText: '600 × 600 × 860 мм', contactW: 0.64, contactD: 0.64 },
+  ],
+  coffee_table: [
+    { id: 'coffee_table_round_01',  url: './catalog/models/coffee_table_round_01/coffee_table_round_01_1k.gltf',   name: 'Круглый столик (округлый)', style: 'Тёплый миним.', targetWidth: 0.84, rotOffset: 0, price: 34000, dimsText: 'Ø 840 × 360 мм', contactW: 0.84, contactD: 0.84 },
+    { id: 'modern_coffee_table_01', url: './catalog/models/modern_coffee_table_01/modern_coffee_table_01_1k.gltf', name: 'Столик Модерн Овал/Дерево', style: 'Japandi',       targetWidth: 0.54, rotOffset: 0, price: 38000, dimsText: '1080 × 540 × 360 мм', contactW: 0.56, contactD: 1.08 },
+    { id: 'modern_coffee_table_02', url: './catalog/models/modern_coffee_table_02/modern_coffee_table_02_1k.gltf', name: 'Столик Арх-Квадрат',        style: 'Контемпорари',  targetWidth: 0.86, rotOffset: 0, price: 41000, dimsText: '860 × 860 × 320 мм', contactW: 0.86, contactD: 0.86 },
+    { id: 'CoffeeTable_01',         url: './assets/models/CoffeeTable_01/CoffeeTable_01_1k.gltf',                  name: 'Столик Классик Дуб',        style: 'Сканди',        targetWidth: 0.96, rotOffset: 0, price: 29000, dimsText: '960 × 610 × 340 мм', contactW: 0.96, contactD: 0.62 },
+  ],
+  dining_table: [
+    { id: 'dining_table',          url: './catalog/models/dining_table/dining_table_1k.gltf',                   name: 'Обеденный стол (прямоуг.)', style: 'Барнхаус', targetSize: [1.64, 0.75, 0.92], rotOffset: Math.PI / 2, price: 68000, dimsText: '1640 × 920 × 750 мм', contactW: 1.66, contactD: 0.95 },
+    { id: 'round_wooden_table_01', url: './catalog/models/round_wooden_table_01/round_wooden_table_01_1k.gltf', name: 'Круглый стол из массива',  style: 'Сканди',   targetSize: [1.10, 0.75, 1.10], rotOffset: 0,           price: 74000, dimsText: 'Ø 1100 × 750 мм',     contactW: 1.10, contactD: 1.10 },
+  ],
+  bed: [
+    { id: 'bed_boucle_channeled', url: './catalog/blender/bed_boucle_channeled.glb?v=2', name: 'Кровать Букле с мягкой прострочкой', style: 'Тёплый миним.', targetWidth: 1.92, rotOffset: 0, price: 148000, dimsText: '1920 × 2140 × 1160 мм', contactW: 1.96, contactD: 2.16 },
+    { id: 'bed_oak_japandi',      url: './catalog/blender/bed_oak_japandi.glb?v=2',      name: 'Кровать Парящий дуб (реечная)',      style: 'Japandi',       targetWidth: 2.04, rotOffset: 0, price: 136000, dimsText: '2040 × 2180 × 1180 мм', contactW: 2.06, contactD: 2.20 },
+  ],
+};
+
+// Swappable Slots in the Barnhouse (Collision-free & door-swing verified!)
+const SLOTS = {
+  living_sofa:  { slotId: 'living_sofa',  title: 'Диван (Гостиная)',         category: 'sofa',         roomId: 'R05', pos: [4.82, 0.002, -5.82], rotY: Math.PI / 2, parent: scene,        currentId: 'sofa_japandi_boucle', cam: 'living',  wrapper: null },
+  living_chair: { slotId: 'living_chair', title: 'Кресло (Гостиная)',        category: 'armchair',     roomId: 'R05', pos: [5.82, 0.002, -6.90], rotY: Math.PI * 0.16, parent: scene,     currentId: 'mid_century_lounge_chair', cam: 'living', wrapper: null },
+  living_table: { slotId: 'living_table', title: 'Журнальный столик',        category: 'coffee_table', roomId: 'R05', pos: [6.02, 0.018, -5.82], rotY: Math.PI / 2, parent: scene,        currentId: 'coffee_table_round_01', cam: 'living', wrapper: null },
+  dining_table: { slotId: 'dining_table', title: 'Обеденный стол (Кухня)',   category: 'dining_table', roomId: 'R05', pos: [2.38, 0.002, -5.78], rotY: 0,           parent: diningGroup,  currentId: 'dining_table', cam: 'kitchen', wrapper: null },
+  mansard_bed:  { slotId: 'mansard_bed',  title: 'Кровать (Мансарда 07)',    category: 'bed',          roomId: 'R07', pos: [3.85, 3.122, -2.35], rotY: 0,           parent: level2Extras, currentId: 'bed_boucle_channeled', cam: 'mansard', wrapper: null },
+  room04_bed:   { slotId: 'room04_bed',   title: 'Кровать (Комната 04)',     category: 'bed',          roomId: 'R04', pos: [6.42, 0.002, -1.24], rotY: -Math.PI / 2, parent: scene,       currentId: 'bed_oak_japandi', overrideWidth: 1.54, cam: 'room04', wrapper: null },
+  mansard_chair:{ slotId: 'mansard_chair',title: 'Кресло (Мансарда 07)',     category: 'armchair',     roomId: 'R07', pos: [1.46, 3.122, -1.72], rotY: Math.PI * 0.28, parent: level2Extras, currentId: 'mid_century_lounge_chair', cam: 'mansard', wrapper: null },
+};
+
 const ROOM_BOUNDS = {
   R05: { name: '05 Гостиная-столовая-кухня (26.99 м²)', xMin: 0.39, xMax: 7.31, zMin: -7.62, zMax: -3.72 },
   R04: { name: '04 Комната 1-го этажа (9.21 м²)', xMin: 4.31, xMax: 7.31, zMin: -3.47, zMax: -0.40 },
@@ -820,18 +1059,18 @@ const ROOM_BOUNDS = {
   TER: { name: 'Северная терраса (16.95 м²)', xMin: 0.46, xMax: 7.24, zMin: -10.52, zMax: -8.02 },
 };
 
-const modelCache = new Map();
-function loadModelRaw(id) {
-  if (modelCache.has(id)) return modelCache.get(id);
+const urlModelCache = new Map();
+function loadModelByUrl(url) {
+  if (urlModelCache.has(url)) return urlModelCache.get(url);
   const p = new Promise((resolve) => {
-    gltfLoader.load(`./assets/models/${id}/${id}_1k.gltf`, (g) => resolve(g.scene), undefined, () => resolve(null));
+    gltfLoader.load(url, (g) => resolve(g.scene), undefined, (err) => { console.warn('Load failed:', url, err); resolve(null); });
   });
-  modelCache.set(id, p);
+  urlModelCache.set(url, p);
   return p;
 }
 
-async function placeCC0Model(cfg) {
-  const raw = await loadModelRaw(cfg.id);
+async function placeModel(cfg) {
+  const raw = await loadModelByUrl(cfg.url);
   if (!raw) return null;
   const clone = raw.clone(true);
   clone.updateMatrixWorld(true);
@@ -852,7 +1091,7 @@ async function placeCC0Model(cfg) {
   }
 
   const wrapper = new THREE.Group();
-  wrapper.name = cfg.name || cfg.id;
+  wrapper.name = cfg.name || 'catalog_item';
   clone.scale.set(sx, sy, sz);
   clone.position.set(
     -rawCenter.x * sx,
@@ -863,11 +1102,14 @@ async function placeCC0Model(cfg) {
   wrapper.position.set(cfg.pos[0], cfg.pos[1], cfg.pos[2]);
   if (cfg.rotY) wrapper.rotation.y = cfg.rotY;
 
+  if (cfg.contactW && cfg.contactD) addContactShadow(wrapper, cfg.contactW, cfg.contactD);
+
   clone.traverse((ch) => {
     if (ch.isMesh) {
       ch.castShadow = !cfg.noShadow;
       ch.receiveShadow = true;
       if (cfg.meta) ch.userData.catalogItem = { ...cfg.meta, root: wrapper };
+      if (cfg.slotId) ch.userData.swapSlotId = cfg.slotId;
     }
   });
 
@@ -875,15 +1117,109 @@ async function placeCC0Model(cfg) {
   return wrapper;
 }
 
+async function mountSlot(slotId, skuId) {
+  const slot = SLOTS[slotId];
+  if (!slot) return null;
+  const list = CATALOG[slot.category] || [];
+  const sku = list.find((x) => x.id === skuId) || list[0];
+  if (!sku) return null;
+
+  const newWrap = await placeModel({
+    url: sku.url,
+    name: `slot_${slotId}_${sku.id}`,
+    pos: slot.pos,
+    rotY: slot.rotY + (sku.rotOffset || 0),
+    targetWidth: slot.overrideWidth || sku.targetWidth,
+    targetHeight: slot.overrideHeight || sku.targetHeight,
+    targetSize: sku.targetSize,
+    parent: slot.parent,
+    contactW: slot.overrideWidth ? slot.overrideWidth + 0.04 : sku.contactW,
+    contactD: sku.contactD,
+    slotId: slotId,
+    meta: { title: sku.name, roomId: slot.roomId },
+  });
+
+  if (newWrap) {
+    if (slot.wrapper && slot.wrapper.parent) slot.wrapper.parent.remove(slot.wrapper);
+    slot.wrapper = newWrap;
+    slot.currentId = sku.id;
+    renderBOM();
+    if (activeSwapSlotId === slotId) renderSwapCarousel(slotId);
+  }
+  return newWrap;
+}
+
 // ============================================================================
-// 6. 4 TOGGLEABLE ENGINEERING LAYERS (ALL OFF BY DEFAULT!)
+// 6. SWAP DRAWER UI (CLICK ANY SOFA / BED / ARMCHAIR / TABLE -> SWAP LIVE!)
 // ============================================================================
-const layerGroups = {
-  dims: new THREE.Group(),
-  ergo: new THREE.Group(),
-  elec: new THREE.Group(),
-  plumb: new THREE.Group(),
-};
+let activeSwapSlotId = 'living_sofa';
+const swapSheet = document.getElementById('swap-sheet');
+
+function renderSwapTabs() {
+  const tabs = document.getElementById('swap-slot-tabs');
+  tabs.innerHTML = '';
+  for (const s of Object.values(SLOTS)) {
+    const b = document.createElement('button');
+    b.className = `pill-opt ${s.slotId === activeSwapSlotId ? 'selected' : ''}`;
+    b.textContent = s.title;
+    b.addEventListener('click', () => openSwapDrawer(s.slotId, true));
+    tabs.appendChild(b);
+  }
+}
+
+function renderSwapCarousel(slotId) {
+  const slot = SLOTS[slotId];
+  const list = CATALOG[slot.category] || [];
+  const curSku = list.find((x) => x.id === slot.currentId) || list[0];
+
+  document.getElementById('swap-title').textContent = `🪑 ${slot.title} — ${curSku.name}`;
+  document.getElementById('swap-sub').textContent = `Нажмите на любую модель — она подгрузится и встанет в 3D с пересчётом сметы`;
+  renderSwapTabs();
+
+  const car = document.getElementById('swap-carousel');
+  car.innerHTML = '';
+  for (const sku of list) {
+    const delta = sku.price - curSku.price;
+    const deltaStr = delta === 0 ? 'Текущая' : (delta > 0 ? `+${delta.toLocaleString('ru-RU')} ₽` : `${delta.toLocaleString('ru-RU')} ₽`);
+    const card = document.createElement('div');
+    card.className = `swap-item ${sku.id === slot.currentId ? 'selected' : ''}`;
+    card.innerHTML = `
+      <div class="s-tag">${sku.style}</div>
+      <div class="s-name">${sku.name}</div>
+      <div class="s-dims">${sku.dimsText}</div>
+      <div class="s-price">
+        <span>${sku.price.toLocaleString('ru-RU')} ₽</span>
+        <span class="swap-badge-ok">🟢 ${deltaStr}</span>
+      </div>
+    `;
+    card.addEventListener('click', async () => {
+      card.style.opacity = '0.6';
+      await mountSlot(slotId, sku.id);
+      card.style.opacity = '1';
+    });
+    car.appendChild(card);
+  }
+}
+
+function openSwapDrawer(slotId, focusCamera = false) {
+  activeSwapSlotId = slotId || 'living_sofa';
+  renderSwapCarousel(activeSwapSlotId);
+  swapSheet.classList.add('open');
+  document.getElementById('btn-catalog').classList.add('active');
+  if (focusCamera && SLOTS[activeSwapSlotId]?.cam) {
+    goToCamera(SLOTS[activeSwapSlotId].cam);
+  }
+}
+
+function closeSwapDrawer() {
+  swapSheet.classList.remove('open');
+  document.getElementById('btn-catalog').classList.remove('active');
+}
+
+// ============================================================================
+// 7. 4 TOGGLEABLE ENGINEERING LAYERS (ALL OFF BY DEFAULT!)
+// ============================================================================
+const layerGroups = { dims: new THREE.Group(), ergo: new THREE.Group(), elec: new THREE.Group(), plumb: new THREE.Group() };
 const layerState = { dims: false, ergo: false, elec: false, plumb: false };
 Object.values(layerGroups).forEach((g) => { g.visible = false; scene.add(g); });
 
@@ -921,33 +1257,27 @@ function addDimLine(group, a, b, text, color = 0x1e1c19) {
 function buildDimensionsLayer() {
   const g = layerGroups.dims;
   const y = 0.06;
-  // Exterior architectural envelope
-  addDimLine(g, new THREE.Vector3(0.0, y, -11.45), new THREE.Vector3(7.70, y, -11.45), '7 700 мм (Ширина дома)');
-  addDimLine(g, new THREE.Vector3(-0.75, y, -8.02), new THREE.Vector3(-0.75, y, 0.00), '8 020 мм (Длина дома)');
+  addDimLine(g, new THREE.Vector3(0.0, y, -11.45), new THREE.Vector3(7.70, y, -11.45), '7 700 мм (Ширина)');
+  addDimLine(g, new THREE.Vector3(-0.75, y, -8.02), new THREE.Vector3(-0.75, y, 0.00), '8 020 мм (Длина)');
   addDimLine(g, new THREE.Vector3(8.35, y, -10.52), new THREE.Vector3(8.35, y, -8.02), '2 500 мм (Терраса)');
-  // Ridge height vertical dimension
   addLine(g, [new THREE.Vector3(3.85, 0.0, 0.55), new THREE.Vector3(3.85, 6.56, 0.55)], 0x111111);
   add3DBadge(3.85, 3.60, 0.55, 'Конёк 6 560 мм (скат 35°)', 'badge-dim', 'dims');
 
-  // Room callouts (Level 1 + Level 2 + Terrace)
-  const rooms = [
+  for (const r of [
     { name: '05 Гостиная-кухня', area: '26.99 м²', dims: '6920 × 3900 · 2-й свет', x: 3.95, y: 0.35, z: -5.85 },
     { name: '04 Комната 1 эт.', area: '9.21 м²', dims: '3000 × 3070 мм', x: 5.80, y: 0.35, z: -1.95 },
     { name: '03 Санузел', area: '4.83 м²', dims: '1660 × 2940 мм', x: 1.22, y: 0.35, z: -1.87 },
     { name: '01 Прихожая', area: '3.39 м²', dims: '2060 × 1550 мм', x: 3.18, y: 0.35, z: -1.18 },
     { name: '02 Холл', area: '2.70 м²', dims: '2060 × 1420 мм', x: 3.18, y: 0.35, z: -2.75 },
-    { name: '07 Мансарда-спальня', area: '21.00 м²', dims: '6920 × 3100 мм (+3.120)', x: 3.85, y: 3.55, z: -1.95 },
+    { name: '07 Мансарда', area: '21.00 м²', dims: '6920 × 3100 мм (+3.120)', x: 3.85, y: 3.55, z: -1.95 },
     { name: '06 Антресоль', area: '3.09 м²', dims: '4000 × 800 мм (+3.120)', x: 4.45, y: 3.55, z: -4.06 },
     { name: 'Терраса №2', area: '16.95 м²', dims: '6780 × 2500 мм', x: 3.85, y: 0.30, z: -9.35 },
-  ];
-  for (const r of rooms) {
+  ]) {
     add3DBadge(r.x, r.y, r.z, `<b>${r.name}</b> · ${r.area}<br><span style="opacity:.75">${r.dims}</span>`, 'badge-dim room', 'dims');
   }
 }
 
-// Live Ergonomics Layer (West Kitchen Sink Door <-> West Dining Chairs!)
 let ergoLine = null, ergoBadge = null, lastErgoMm = -1;
-
 function addDoorArc(group, hx, hz, radius, startDeg, endDeg, y = 0.03, color = 0xd97706) {
   const pts = [];
   for (let i = 0; i <= 24; i++) {
@@ -960,32 +1290,27 @@ function addDoorArc(group, hx, hz, radius, startDeg, endDeg, y = 0.03, color = 0
 
 function buildErgonomicsLayer() {
   const g = layerGroups.ergo;
-  addDoorArc(g, 2.70, -0.25, 0.96, 0, -90, 0.03, 0x2563eb);   // Entry
-  addDoorArc(g, 2.75, -2.02, 0.86, 0, -90, 0.03, 0xd97706);   // Hall
-  addDoorArc(g, 2.08, -3.08, 0.78, 90, 180, 0.03, 0xd97706);  // Bath
-  addDoorArc(g, 4.28, -3.08, 0.78, 0, 90, 0.03, 0x16a34a);    // Room 04
-  addDoorArc(g, 3.56, -7.87, 1.12, 180, 90, 0.03, 0x2563eb);  // Patio door
-
+  addDoorArc(g, 2.70, -0.25, 0.96, 0, -90, 0.03, 0x2563eb);
+  addDoorArc(g, 2.75, -2.02, 0.86, 0, -90, 0.03, 0xd97706);
+  addDoorArc(g, 2.08, -3.08, 0.78, 90, 180, 0.03, 0xd97706);
+  addDoorArc(g, 4.28, -3.08, 0.78, 0, 90, 0.03, 0x16a34a);
+  addDoorArc(g, 3.56, -7.87, 1.12, 180, 90, 0.03, 0x2563eb);
   ergoLine = addLine(g, [new THREE.Vector3(1.01, 0.62, -5.88), new THREE.Vector3(1.44, 0.62, -5.88)], 0xdc2626);
   ergoBadge = add3DBadge(1.30, 1.05, -5.88, 'Кухня ↔ Стулья', 'badge-ergo-bad', 'ergo');
 }
 
 function updateLiveErgonomics() {
   if (!ergoLine || !kitchenSinkDoorR || westDiningChairs.length === 0) return;
-
   kitchenSinkDoorR.node.updateWorldMatrix(true, true);
   const doorBox = new THREE.Box3().setFromObject(kitchenSinkDoorR.node);
-
   let nearestChairMinX = Infinity;
   for (const ch of westDiningChairs) {
     ch.updateWorldMatrix(true, true);
     const cb = new THREE.Box3().setFromObject(ch);
     if (cb.min.x < nearestChairMinX) nearestChairMinX = cb.min.x;
   }
-
   const doorMaxX = doorBox.max.x;
   const gapMm = Math.round(Math.max(0, nearestChairMinX - doorMaxX) * 1000);
-
   const posAttr = ergoLine.geometry.attributes.position;
   posAttr.setXYZ(0, doorMaxX, 0.62, -5.88);
   posAttr.setXYZ(1, nearestChairMinX, 0.62, -5.88);
@@ -995,43 +1320,26 @@ function updateLiveErgonomics() {
   if (gapMm !== lastErgoMm) {
     lastErgoMm = gapMm;
     const isOpen = kitchenSinkDoorR.progress > 0.25;
-    let state = 'ok';
-    let msg = `✅ ${gapMm} мм — комфортный проход`;
-    if (isOpen && gapMm < 350) {
-      state = 'bad';
-      msg = `⚠️ ${gapMm} мм — КОНФЛИКТ! Фасад упирается в стул (нужно ≥ 450 мм)`;
-    } else if (isOpen && gapMm < 480) {
-      state = 'warn';
-      msg = `⚡ ${gapMm} мм — тесно при открытом фасаде`;
-    } else if (!isOpen && gapMm < 580) {
-      state = 'warn';
-      msg = `Закрыто: ${gapMm} мм (откройте фасад мойки для проверки!)`;
-    }
+    let state = 'ok', msg = `✅ ${gapMm} мм — комфортный проход`;
+    if (isOpen && gapMm < 350) { state = 'bad'; msg = `⚠️ ${gapMm} мм — КОНФЛИКТ! (нужно ≥ 450 мм)`; }
+    else if (isOpen && gapMm < 480) { state = 'warn'; msg = `⚡ ${gapMm} мм — вплотную`; }
+    else if (!isOpen && gapMm < 580) { state = 'warn'; msg = `Закрыто: ${gapMm} мм (откройте фасад мойки!)`; }
 
     ergoLine.material.color.setHex(state === 'bad' ? 0xdc2626 : (state === 'warn' ? 0xd97706 : 0x16a34a));
     ergoBadge.el.className = `badge-3d badge-ergo-${state}`;
     ergoBadge.el.textContent = msg;
 
     const card = document.getElementById('ergo-card');
-    const readout = document.getElementById('ergo-mm-readout');
-    const desc = document.getElementById('ergo-desc');
-    const statusBadge = document.getElementById('ergo-badge-status');
-
-    readout.textContent = `${gapMm} мм`;
-    readout.className = `ergo-metric ${state === 'ok' ? 'ok' : 'bad'}`;
+    document.getElementById('ergo-mm-readout').textContent = `${gapMm} мм`;
+    document.getElementById('ergo-mm-readout').className = `ergo-metric ${state === 'ok' ? 'ok' : 'bad'}`;
     card.classList.toggle('ok', state === 'ok');
-    statusBadge.textContent = state === 'bad' ? 'КОНФЛИКТ' : (state === 'warn' ? 'РИСК' : 'НОРМА ✓');
-    if (state === 'bad') {
-      desc.textContent = 'При открытой дверце мойки (105°) проход до стула меньше 350 мм — невозможно загружать посуду. Нажмите «Оптимизировать», чтобы сдвинуть обеденную группу на 520 мм к центру зала.';
-    } else if (state === 'ok' && isOpen) {
-      desc.textContent = 'Отлично! После сдвига стола на 520 мм к востоку зазор перед открытой кухней стал свободным, а проход между столом и диваном остаётся комфортным (≥ 850 мм).';
-    } else {
-      desc.textContent = 'Откройте фасад мойки кнопкой ниже (или кликом в 3D), чтобы увидеть расчёт коллизии в реальном времени.';
-    }
+    document.getElementById('ergo-badge-status').textContent = state === 'bad' ? 'КОНФЛИКТ' : (state === 'warn' ? 'РИСК' : 'НОРМА ✓');
+    document.getElementById('ergo-desc').textContent = state === 'bad'
+      ? 'При открытой дверце мойки (105°) проход до стула меньше 350 мм. Нажмите «Оптимизировать», чтобы сдвинуть стол на 520 мм к центру зала.'
+      : (state === 'ok' && isOpen ? 'Отлично! Свободный проход перед открытой кухней, до дивана сохранено ≥ 850 мм.' : 'Откройте фасад мойки для живого расчёта коллизии.');
   }
 }
 
-// Electrical Layer (L1 + Mansard + Terrace IP54 -> Entry Panel!)
 function buildElectricalLayer() {
   const g = layerGroups.elec;
   const panelPos = new THREE.Vector3(4.09, 1.56, -0.82);
@@ -1046,76 +1354,47 @@ function buildElectricalLayer() {
     { pos: [1.74, 0.45, -0.44], type: 'power', label: '⚡ Стиральная IP44 УЗО 10мА' },
     { pos: [1.32, 1.05, -3.75], type: 'socket', label: '🔌 Фартук кухни ×4 (+1050)' },
     { pos: [7.26, 1.15, -6.00], type: 'socket', label: '🔌 ТВ-зона + LAN (+1150)' },
-    { pos: [7.26, 0.70, -1.05], type: 'socket', label: '🔌 Спальня 04 прикроват. (+700)' },
+    { pos: [7.26, 0.70, -1.05], type: 'socket', label: '🔌 Спальня 04 (+700)' },
     { pos: [3.85, 0.65, -8.04], type: 'socket', label: '🔌 Терраса IP54 (+650)' },
-    { pos: [2.66, 3.82, -3.48], type: 'socket', label: '🔌 Мансарда кровать Л (+700)' },
-    { pos: [5.04, 3.82, -3.48], type: 'socket', label: '🔌 Мансарда кровать П (+700)' },
-    { pos: [6.05, 3.45, -0.44], type: 'socket', label: '🔌 Мансарда стол (+300)' },
+    { pos: [2.66, 3.82, -3.48], type: 'socket', label: '🔌 Мансарда Л (+700)' },
+    { pos: [5.04, 3.82, -3.48], type: 'socket', label: '🔌 Мансарда П (+700)' },
     { pos: [2.56, 0.90, -0.44], type: 'light', label: '💡 Мастер-выкл (+900)' },
-    { pos: [2.42, 0.90, -3.74], type: 'light', label: '💡 Свет 2-го света + террасы' },
-    { pos: [2.75, 4.02, -3.52], type: 'light', label: '💡 Свет мансарды (+900)' },
+    { pos: [2.42, 0.90, -3.74], type: 'light', label: '💡 Свет 2-го света (+900)' },
   ];
-
-  add3DBadge(4.09, 1.94, -0.82, '⚡ Щиток 24 мод. (1+2 эт., ПУЭ)', 'badge-elec power', 'elec');
+  add3DBadge(4.09, 1.94, -0.82, '⚡ Щиток 24 мод. (conceptualOnly)', 'badge-elec power', 'elec');
   for (const pt of pts) {
     const p = new THREE.Vector3(...pt.pos);
-    const mat = pt.type === 'power' ? mPow : (pt.type === 'light' ? mSw : mSoc);
-    const mesh = new THREE.Mesh(sGeo, mat);
-    mesh.position.copy(p);
-    g.add(mesh);
-
+    const mesh = new THREE.Mesh(sGeo, pt.type === 'power' ? mPow : (pt.type === 'light' ? mSw : mSoc));
+    mesh.position.copy(p); g.add(mesh);
     const ceilY = p.y > 3.0 ? 3.22 : 2.82;
     const col = pt.type === 'power' ? 0xdc2626 : (pt.type === 'light' ? 0xd97706 : 0x2563eb);
-    addLine(g, [
-      panelPos.clone(),
-      new THREE.Vector3(panelPos.x, ceilY, panelPos.z),
-      new THREE.Vector3(3.25, ceilY, -3.48),
-      new THREE.Vector3(p.x, ceilY, p.z),
-      p.clone(),
-    ], col, 0.78);
-    const cls = pt.type === 'power' ? 'badge-elec power' : (pt.type === 'light' ? 'badge-elec light' : 'badge-elec');
-    add3DBadge(p.x, p.y + 0.16, p.z, pt.label, cls, 'elec');
+    addLine(g, [panelPos.clone(), new THREE.Vector3(panelPos.x, ceilY, panelPos.z), new THREE.Vector3(3.25, ceilY, -3.48), new THREE.Vector3(p.x, ceilY, p.z), p.clone()], col, 0.78);
+    add3DBadge(p.x, p.y + 0.16, p.z, pt.label, pt.type === 'power' ? 'badge-elec power' : (pt.type === 'light' ? 'badge-elec light' : 'badge-elec'), 'elec');
   }
 }
 
-// Plumbing Layer (Wet Spine Shaft -> Kitchen Sink, Toilet, Vanity, Shower, Washer)
 function buildPlumbingLayer() {
   const g = layerGroups.plumb;
-  const riserC = new THREE.Vector3(1.55, 0.55, -3.50);
-  const riserH = new THREE.Vector3(1.55, 0.66, -3.50);
-  const riserS = new THREE.Vector3(1.25, 0.22, -3.50);
-
-  function addPipe(pts, r, col) {
-    const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.02);
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, pts.length * 10, r, 8, false), new THREE.MeshStandardMaterial({ color: col, roughness: 0.35 })));
-  }
-
-  // Vertical riser trunk inside Spine-West
-  addPipe([new THREE.Vector3(1.55, 0.0, -3.50), new THREE.Vector3(1.55, 2.80, -3.50)], 0.020, 0x2563eb);
-  addPipe([new THREE.Vector3(1.42, 0.0, -3.50), new THREE.Vector3(1.42, 2.80, -3.50)], 0.020, 0xdc2626);
-  addPipe([new THREE.Vector3(1.25, 0.0, -3.50), new THREE.Vector3(1.25, 3.10, -3.50)], 0.048, 0x64748b);
-
-  // To Kitchen Sink under West window (0.72, 0.55, -5.62)
-  addPipe([riserC, new THREE.Vector3(0.46, 0.55, -3.82), new THREE.Vector3(0.46, 0.55, -5.62), new THREE.Vector3(0.70, 0.68, -5.62)], 0.014, 0x2563eb);
-  addPipe([riserH, new THREE.Vector3(0.46, 0.66, -3.82), new THREE.Vector3(0.46, 0.66, -5.62), new THREE.Vector3(0.70, 0.68, -5.62)], 0.014, 0xdc2626);
-  addPipe([riserS, new THREE.Vector3(0.46, 0.26, -3.82), new THREE.Vector3(0.46, 0.34, -5.62), new THREE.Vector3(0.70, 0.50, -5.62)], 0.026, 0x64748b);
-
-  // To Bathroom Toilet, Vanity, Shower & Washer
-  addPipe([riserC, new THREE.Vector3(0.95, 0.55, -3.26), new THREE.Vector3(0.46, 0.55, -2.15), new THREE.Vector3(0.46, 0.55, -0.92), new THREE.Vector3(1.74, 0.55, -0.60)], 0.014, 0x2563eb);
-  addPipe([riserH, new THREE.Vector3(0.46, 0.66, -3.26), new THREE.Vector3(0.46, 0.66, -2.15), new THREE.Vector3(0.46, 0.66, -0.92)], 0.014, 0xdc2626);
-  addPipe([riserS, new THREE.Vector3(0.95, 0.22, -3.15), new THREE.Vector3(0.46, 0.26, -2.15), new THREE.Vector3(0.60, 0.16, -0.92), new THREE.Vector3(1.74, 0.30, -0.68)], 0.032, 0x64748b);
-
-  add3DBadge(1.55, 1.85, -3.30, '🚰 Стояк и коллекторы (люк)', 'badge-plumb', 'plumb');
+  const rC = new THREE.Vector3(1.55, 0.55, -3.50), rH = new THREE.Vector3(1.55, 0.66, -3.50), rS = new THREE.Vector3(1.25, 0.22, -3.50);
+  const addPipe = (pts, r, col) => g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.02), pts.length * 10, r, 8, false), new THREE.MeshStandardMaterial({ color: col, roughness: 0.35 })));
+  addPipe([new THREE.Vector3(1.55, 0, -3.50), new THREE.Vector3(1.55, 2.8, -3.50)], 0.020, 0x2563eb);
+  addPipe([new THREE.Vector3(1.42, 0, -3.50), new THREE.Vector3(1.42, 2.8, -3.50)], 0.020, 0xdc2626);
+  addPipe([new THREE.Vector3(1.25, 0, -3.50), new THREE.Vector3(1.25, 3.1, -3.50)], 0.048, 0x64748b);
+  addPipe([rC, new THREE.Vector3(0.46, 0.55, -3.82), new THREE.Vector3(0.46, 0.55, -5.62), new THREE.Vector3(0.70, 0.68, -5.62)], 0.014, 0x2563eb);
+  addPipe([rH, new THREE.Vector3(0.46, 0.66, -3.82), new THREE.Vector3(0.46, 0.66, -5.62), new THREE.Vector3(0.70, 0.68, -5.62)], 0.014, 0xdc2626);
+  addPipe([rS, new THREE.Vector3(0.46, 0.26, -3.82), new THREE.Vector3(0.46, 0.34, -5.62), new THREE.Vector3(0.70, 0.50, -5.62)], 0.026, 0x64748b);
+  addPipe([rC, new THREE.Vector3(0.95, 0.55, -3.26), new THREE.Vector3(0.46, 0.55, -2.15), new THREE.Vector3(0.46, 0.55, -0.92), new THREE.Vector3(1.74, 0.55, -0.60)], 0.014, 0x2563eb);
+  addPipe([rH, new THREE.Vector3(0.46, 0.66, -3.26), new THREE.Vector3(0.46, 0.66, -2.15), new THREE.Vector3(0.46, 0.66, -0.92)], 0.014, 0xdc2626);
+  addPipe([rS, new THREE.Vector3(0.95, 0.22, -3.15), new THREE.Vector3(0.46, 0.26, -2.15), new THREE.Vector3(0.60, 0.16, -0.92), new THREE.Vector3(1.74, 0.30, -0.68)], 0.032, 0x64748b);
+  add3DBadge(1.55, 1.85, -3.30, '🚰 Коллекторы (conceptualOnly)', 'badge-plumb', 'plumb');
   add3DBadge(0.72, 1.08, -5.62, '🚰 Мойка кухни: ХВС/ГВС + Ø50', 'badge-plumb', 'plumb');
   add3DBadge(0.95, 1.15, -3.05, '🚰 Унитаз Ø110 + умывальник', 'badge-plumb', 'plumb');
-  add3DBadge(1.15, 1.05, -0.92, '🚰 Душ + Стиральная машина', 'badge-plumb', 'plumb');
 }
 
 // ============================================================================
-// 7. CLICK-TO-MEASURE SELECTION HELPER
+// 8. CLICK-TO-MEASURE + ADAPTIVE CAMERAS + 3-LEVEL CUTAWAY
 // ============================================================================
 let selectionBoxHelper = null, selectionBadge = null;
-
 function clearSelectionMeasure() {
   if (selectionBoxHelper) { scene.remove(selectionBoxHelper); selectionBoxHelper = null; }
   if (selectionBadge) {
@@ -1134,20 +1413,13 @@ function selectFurnitureForMeasure(item) {
   const box = new THREE.Box3().setFromObject(item.root);
   const size = new THREE.Vector3(), center = new THREE.Vector3();
   box.getSize(size); box.getCenter(center);
-
   selectionBoxHelper = new THREE.Box3Helper(box, 0x1d4ed8);
   scene.add(selectionBoxHelper);
-
   const wMm = Math.round(size.x * 1000), dMm = Math.round(size.z * 1000), hMm = Math.round(size.y * 1000);
   const rb = ROOM_BOUNDS[item.roomId];
   let wallText = '—';
   if (rb) {
-    const minD = Math.min(
-      Math.max(0, Math.round((box.min.x - rb.xMin) * 1000)),
-      Math.max(0, Math.round((rb.xMax - box.max.x) * 1000)),
-      Math.max(0, Math.round((box.min.z - rb.zMin) * 1000)),
-      Math.max(0, Math.round((rb.zMax - box.max.z) * 1000))
-    );
+    const minD = Math.min(Math.max(0, Math.round((box.min.x - rb.xMin) * 1000)), Math.max(0, Math.round((rb.xMax - box.max.x) * 1000)), Math.max(0, Math.round((box.min.z - rb.zMin) * 1000)), Math.max(0, Math.round((rb.zMax - box.max.z) * 1000)));
     wallText = `мин. ${minD} мм`;
   }
   document.getElementById('meas-title').textContent = item.title;
@@ -1158,29 +1430,26 @@ function selectFurnitureForMeasure(item) {
   document.getElementById('meas-wall').textContent = wallText;
   document.getElementById('measure-card').classList.add('visible');
   if (isMobile) document.getElementById('right-dock').style.display = 'flex';
-
   selectionBadge = add3DBadge(center.x, box.max.y + 0.16, center.z, `${item.title}: ${wMm} × ${dMm} × ${hMm} мм`, 'badge-dim selected', 'always');
 }
 
-// ============================================================================
-// 8. CAMERAS & 3-LEVEL ARCHITECTURAL CUTAWAY SYSTEM (FULL / MANSARD / L1)
-// ============================================================================
+// Two-point architectural perspective cameras (level eye height -> straight vertical walls!)
 const CAMERAS = {
-  ext_terrace: { pos: [-4.8, 5.2, -16.8], target: [3.85, 2.2, -5.2], fov: 44, autoCut: 'full' },
-  ext_entry:   { pos: [12.4, 5.0, 8.2],   target: [3.85, 2.2, -3.6], fov: 44, autoCut: 'full' },
-  cut_l2:      { pos: [11.6, 11.4, -13.2], target: [3.85, 2.4, -4.2], fov: 44, autoCut: 'l2' },
-  cut_l1:      { pos: [11.2, 10.6, -12.6], target: [3.85, 1.0, -4.4], fov: 44, autoCut: 'l1' },
-  living:      { pos: [1.55, 1.38, -7.25], target: [6.20, 1.65, -5.35], fov: 50, autoCut: 'full' },
-  kitchen:     { pos: [3.75, 1.32, -6.95], target: [1.05, 1.15, -4.85], fov: 50, autoCut: 'full' },
-  mansard:     { pos: [1.75, 4.42, -3.10], target: [4.55, 4.28, -1.20], fov: 50, autoCut: 'full' },
-  room04:      { pos: [4.62, 1.30, -3.15], target: [6.55, 1.15, -1.45], fov: 52, autoCut: 'full' },
-  bath:        { pos: [1.85, 1.32, -2.95], target: [0.85, 1.18, -1.45], fov: 54, autoCut: 'full' },
-  top:         { pos: [3.85, 16.5, -4.60], target: [3.85, 0.0, -4.62], fov: 40, autoCut: 'l1' },
+  ext_terrace: { pos: [-4.6, 2.25, -16.4], target: [3.85, 2.20, -5.2], hFov: 62, autoCut: 'full' },
+  ext_entry:   { pos: [11.6, 2.25, 7.6],   target: [3.85, 2.20, -3.6], hFov: 62, autoCut: 'full' },
+  living:      { pos: [1.55, 1.32, -7.25], target: [6.20, 1.32, -5.35], hFov: 74, autoCut: 'full' },
+  kitchen:     { pos: [3.82, 1.30, -6.95], target: [1.05, 1.24, -4.85], hFov: 74, autoCut: 'full' },
+  mansard:     { pos: [1.75, 4.42, -3.12], target: [4.55, 4.35, -1.25], hFov: 74, autoCut: 'full' },
+  room04:      { pos: [4.62, 1.30, -3.15], target: [6.55, 1.24, -1.55], hFov: 74, autoCut: 'full' },
+  bath:        { pos: [1.58, 1.40, -1.25], target: [0.95, 0.92, -2.85], hFov: 76, autoCut: 'full' },
+  cut_l2:      { pos: [11.6, 11.4, -13.2], target: [3.85, 2.40, -4.2], hFov: 62, autoCut: 'l2' },
+  cut_l1:      { pos: [11.2, 10.6, -12.6], target: [3.85, 1.00, -4.4], hFov: 62, autoCut: 'l1' },
+  top:         { pos: [3.85, 16.5, -4.60], target: [3.85, 0.00, -4.62], hFov: 58, autoCut: 'l1' },
 };
 
 let currentCamKey = 'ext_terrace';
-let cutOverride = 'auto'; // 'auto' | 'full' | 'l2' | 'l1'
-const camAnim = { active: false, t: 0, dur: 0.75, p0: new THREE.Vector3(), p1: new THREE.Vector3(), t0: new THREE.Vector3(), t1: new THREE.Vector3(), f0: 46, f1: 46 };
+let cutOverride = 'auto';
+const camAnim = { active: false, t: 0, dur: 0.72, p0: new THREE.Vector3(), p1: new THREE.Vector3(), t0: new THREE.Vector3(), t1: new THREE.Vector3(), f0: 46, f1: 46 };
 
 function applyCutVisibility() {
   const mode = cutOverride === 'auto' ? CAMERAS[currentCamKey].autoCut : cutOverride;
@@ -1190,10 +1459,8 @@ function applyCutVisibility() {
   roofExtras.visible = showRoof;
   if (scultaLevel2) scultaLevel2.visible = showL2;
   level2Extras.visible = showL2;
-
   const labels = { full: 'Весь дом', l2: '2-й этаж', l1: '1-й этаж' };
-  const btn = document.getElementById('btn-cut-mode');
-  btn.textContent = cutOverride === 'auto' ? `🏠 Срез: Авто (${labels[mode]})` : `🔪 Срез: ${labels[mode]}`;
+  document.getElementById('btn-cut-mode').textContent = cutOverride === 'auto' ? `🏠 Срез: Авто (${labels[mode]})` : `🔪 Срез: ${labels[mode]}`;
 }
 
 function goToCamera(key) {
@@ -1203,13 +1470,14 @@ function goToCamera(key) {
   camAnim.active = true; camAnim.t = 0;
   camAnim.p0.copy(camera.position); camAnim.p1.set(...preset.pos);
   camAnim.t0.copy(controls.target); camAnim.t1.set(...preset.target);
-  camAnim.f0 = camera.fov; camAnim.f1 = preset.fov;
+  camAnim.f0 = camera.fov;
+  camAnim.f1 = calcAdaptiveVFov(preset.hFov, window.innerWidth / window.innerHeight);
   document.querySelectorAll('[data-cam]').forEach((b) => b.classList.toggle('active', b.dataset.cam === key));
   applyCutVisibility();
 }
 
 // ============================================================================
-// 9. DAY (HDRI) vs EVENING + LED LIGHTING
+// 9. DAY (HDRI + GROUNDED SKYBOX) vs EVENING + LED
 // ============================================================================
 let isEvening = false;
 function setLightingMode(evening) {
@@ -1218,24 +1486,24 @@ function setLightingMode(evening) {
   if (evening) {
     btn.textContent = '🌙 Вечер + LED';
     btn.classList.add('active');
-    scene.background = new THREE.Color(0x121722);
-    scene.environmentIntensity = 0.22;
-    sunLight.intensity = 0.16;
-    southFillLight.intensity = 0.08;
-    renderer.toneMappingExposure = 0.96;
+    if (skyboxMesh) skyboxMesh.visible = false;
+    scene.background = new THREE.Color(0x111622);
+    scene.environmentIntensity = 0.16;
+    sunLight.intensity = 0.12;
+    renderer.toneMappingExposure = 0.98;
+    bloomPass.enabled = true;
     bloomPass.strength = 0.34;
     practicalLights.forEach((l) => { l.intensity = l.userData.eveI; });
     matBuckets.emissiveLeds.forEach((m) => { m.emissiveIntensity = 2.4; });
   } else {
     btn.textContent = '☀️ День';
     btn.classList.remove('active');
+    if (skyboxMesh) skyboxMesh.visible = true;
     scene.background = dayBgTex || new THREE.Color(0xe6e4de);
-    scene.backgroundBlurriness = 0.06;
-    scene.backgroundIntensity = 0.95;
-    scene.environmentIntensity = 0.85;
-    sunLight.intensity = 2.45;
-    southFillLight.intensity = 0.56;
-    renderer.toneMappingExposure = 1.04;
+    scene.environmentIntensity = 0.56; // Balanced for crisp interior depth!
+    sunLight.intensity = 2.85;
+    renderer.toneMappingExposure = 1.02;
+    bloomPass.enabled = false;
     bloomPass.strength = 0.0;
     practicalLights.forEach((l) => { l.intensity = l.userData.dayI; });
     matBuckets.emissiveLeds.forEach((m) => { m.emissiveIntensity = 0.45; });
@@ -1243,19 +1511,34 @@ function setLightingMode(evening) {
 }
 
 // ============================================================================
-// 10. LIVE MATERIAL SWITCHING + REAL-TIME BARNHOUSE BOM ESTIMATE
+// 10. FINISHES, CASEWORK FACADE STYLES (FLAT / FLUTED / SHAKER) & LIVE BOM
 // ============================================================================
 const finishState = {
   facade: { name: 'Фальц Графит RAL 7024 + Планкен сосна', sum: 890000 },
+  facadeStyle: { key: 'flat', name: 'Гладкий Gola', extraPerLm: 0 },
   kitchen: { name: 'Шалфей матовый (эмаль)', ratePerLm: 118000 },
   floor: { name: 'Паркет ёлочка (дуб)', ratePerM2: 6800 },
 };
 
+function applyCaseworkFacadeStyle(val, label) {
+  const extra = val === 'fluted' ? 18000 : (val === 'shaker' ? 14000 : 0);
+  finishState.facadeStyle = { key: val, name: label, extraPerLm: extra };
+  document.getElementById('lbl-fstyle').textContent = label;
+  const bump = val === 'fluted' ? FACADE_RELIEF.flutedBump : (val === 'shaker' ? FACADE_RELIEF.shakerBump : null);
+  const scale = val === 'fluted' ? 0.022 : (val === 'shaker' ? 0.018 : 0.0);
+  [...matBuckets.kitchenFront, ...matBuckets.wardrobeFront].forEach((m) => {
+    m.bumpMap = bump;
+    m.bumpScale = scale;
+    m.needsUpdate = true;
+  });
+  renderBOM();
+}
+
 function applyFacadeFinish(val, label) {
   const cfg = {
-    graphite_pine: { metal: 0x2d3238, wood: 0xe0be90, sum: 890000 },
-    black_larch:   { metal: 0x191b1e, wood: 0xc48b58, sum: 1040000 },
-    moss_oak:      { metal: 0x38453b, wood: 0xe8d0aa, sum: 960000 },
+    graphite_pine: { metal: 0x2b3036, wood: 0xf2e4cf, sum: 890000 },
+    black_larch:   { metal: 0x181a1d, wood: 0xd4a472, sum: 1040000 },
+    moss_oak:      { metal: 0x354238, wood: 0xf6e6c8, sum: 960000 },
   }[val];
   if (!cfg) return;
   finishState.facade = { name: label, sum: cfg.sum };
@@ -1281,43 +1564,55 @@ function applyKitchenFinish(val, label) {
 
 function applyFloorFinish(val, label) {
   const cfg = {
-    herringbone: { pbr: PBR.herringbone, hex: 0xf6efe6, rate: 6800 },
-    walnut:      { pbr: PBR.walnut,      hex: 0xcba888, rate: 8400 },
-    terrazzo:    { pbr: PBR.terrazzo,    hex: 0xf2efe9, rate: 4900 },
+    herringbone: { pbr: PBR.herringbone, hex: 0xf6efe6, rate: 6800, rough: 0.38 },
+    walnut:      { pbr: PBR.walnut,      hex: 0xcba888, rate: 8400, rough: 0.40 },
+    terrazzo:    { pbr: PBR.terrazzo,    hex: 0xf2efe9, rate: 4900, rough: 0.44 },
   }[val];
   if (!cfg) return;
   finishState.floor = { name: label, ratePerM2: cfg.rate };
   document.getElementById('lbl-floor').textContent = label;
   matBuckets.floorMain.forEach((m) => {
     m.map = cfg.pbr.map; m.normalMap = cfg.pbr.normalMap; m.roughnessMap = cfg.pbr.roughnessMap;
-    m.color.setHex(cfg.hex); m.needsUpdate = true;
+    m.roughness = cfg.rough; m.color.setHex(cfg.hex); m.needsUpdate = true;
   });
   renderBOM();
 }
 
 const fmtRub = (n) => Math.round(n).toLocaleString('ru-RU') + ' ₽';
 
+function getSelectedSku(slotId) {
+  const s = SLOTS[slotId];
+  return (CATALOG[s.category] || []).find((x) => x.id === s.currentId) || CATALOG[s.category][0];
+}
+
 function renderBOM() {
+  const kRate = finishState.kitchen.ratePerLm + finishState.facadeStyle.extraPerLm;
+  const sofaSku = getSelectedSku('living_sofa');
+  const chairSku = getSelectedSku('living_chair');
+  const ctableSku = getSelectedSku('living_table');
+  const dtableSku = getSelectedSku('dining_table');
+  const mbedSku = getSelectedSku('mansard_bed');
+  const r4bedSku = getSelectedSku('room04_bed');
+
   const rows = [
-    { cat: '1. Фасад, фальцевая кровля 35° и террасы (по чертежам VDOM)' },
-    { name: `Кровля 35° (94 м²) + фасадные стены: ${finishState.facade.name}`, qty: '1 компл.', rate: finishState.facade.sum, sum: finishState.facade.sum },
-    { name: 'Панорамное остекление (ОК-1..ОК-6*, тёплый алюминий + энергостекло)', qty: '27.4 м²', rate: 26500, sum: 27.4 * 26500 },
-    { name: 'Северная терраса (16.95 м²) + крыльцо (2.70 м²) — лиственница', qty: '19.65 м²', rate: 11800, sum: 19.65 * 11800 },
+    { cat: '1. Фасад, кровля 35° и террасы' },
+    { name: `Кровля 35° (94 м²) + фасад: ${finishState.facade.name}`, qty: '1 компл.', rate: finishState.facade.sum, sum: finishState.facade.sum },
+    { name: 'Панорамное остекление (ОК-1..ОК-6*) + терраса 19.65 м²', qty: '1 компл.', rate: 958000, sum: 958000 },
 
-    { cat: '2. Внутренняя отделка 1-го этажа и мансарды (71.10 м²)' },
-    { name: `Пол жилых зон (1+2 эт.): ${finishState.floor.name} (+10% запас)`, qty: '64.5 м²', rate: finishState.floor.ratePerM2, sum: 64.5 * finishState.floor.ratePerM2 },
-    { name: 'Керамогранит (санузел 03, прихожая 01, рабочая зона кухни, +10%)', qty: '16.5 м²', rate: 4800, sum: 16.5 * 4800 },
-    { name: 'Стены (штукатурка/покраска) + деревянная подшивка скатов потолка', qty: '188 м²', rate: 2100, sum: 188 * 2100 },
-    { name: 'Лестница на металлокаркасе (14 ступеней дуб) + стеклянное ограждение антресоли', qty: '1 компл.', rate: 245000, sum: 245000 },
+    { cat: '2. Чистовая отделка 1-го этажа и мансарды (71.10 м²)' },
+    { name: `Пол жилых зон: ${finishState.floor.name} (+10% запас)`, qty: '64.5 м²', rate: finishState.floor.ratePerM2, sum: 64.5 * finishState.floor.ratePerM2 },
+    { name: 'Керамогранит (санузел, прихожая, кухня) + стены + лестница + антресоль', qty: '1 компл.', rate: 719000, sum: 719000 },
 
-    { cat: '3. Мебель и встроенная кухня (29 интерактивов)' },
-    { name: `Угловая кухня (4.22 п.м., ${finishState.kitchen.name}) + столешница мрамор`, qty: '4.22 п.м.', rate: finishState.kitchen.ratePerLm, sum: 4.22 * finishState.kitchen.ratePerLm },
-    { name: 'Шкафы (прихожая 01, комната 04, мансарда 07) + ТВ-стена с рейками', qty: '1 компл.', rate: 342000, sum: 342000 },
-    { name: 'Мягкая и обеденная мебель (диван, 4 кресла, стол + 7 стульев, 2 кровати)', qty: '1 компл.', rate: 465000, sum: 465000 },
+    { cat: '3. Корпусная мебель (29 интерактивов, живой стиль фасадов)' },
+    { name: `Угловая кухня (${finishState.kitchen.name}, профиль: ${finishState.facadeStyle.name})`, qty: '4.22 п.м.', rate: kRate, sum: 4.22 * kRate },
+    { name: `Шкафы (прихожая, комн. 04, мансарда) + ТВ-стена (${finishState.facadeStyle.name})`, qty: '1 компл.', rate: 342000 + finishState.facadeStyle.extraPerLm * 2, sum: 342000 + finishState.facadeStyle.extraPerLm * 2 },
 
-    { cat: '4. Инженерия дома (ПУЭ 7.1 + водоснабжение и канализация)' },
-    { name: 'Электрощиток 24 мод. + 13 групп (1 эт., мансарда, терраса IP54)', qty: '1 компл.', rate: 165000, sum: 165000 },
-    { name: 'Коллекторный узел ХВС/ГВС + разводка канализации (кухня + санузел)', qty: '1 компл.', rate: 112000, sum: 112000 },
+    { cat: '4. Выбранная мебель из каталога (пересчитывается при замене!)' },
+    { name: `Гостиная: ${sofaSku.name}`, qty: '1 шт', rate: sofaSku.price, sum: sofaSku.price },
+    { name: `Гостиная: ${chairSku.name} + ${ctableSku.name}`, qty: '1 компл.', rate: chairSku.price + ctableSku.price, sum: chairSku.price + ctableSku.price },
+    { name: `Столовая: ${dtableSku.name} + 6 стульев`, qty: '1 компл.', rate: dtableSku.price + 78000, sum: dtableSku.price + 78000 },
+    { name: `Мансарда 07: ${mbedSku.name}`, qty: '1 шт', rate: mbedSku.price, sum: mbedSku.price },
+    { name: `Комната 04: ${r4bedSku.name}`, qty: '1 шт', rate: r4bedSku.price, sum: r4bedSku.price },
   ];
 
   let total = 0;
@@ -1327,36 +1622,37 @@ function renderBOM() {
     else { total += r.sum; html += `<tr><td>${r.name}</td><td class="num">${r.qty}</td><td class="num">${fmtRub(r.rate)}</td><td class="num"><b>${fmtRub(r.sum)}</b></td></tr>`; }
   }
   html += '</tbody></table>';
-  html += `<div class="bom-total"><div><div style="font-size:12px;opacity:.85">Итого отделка, остекление, мебель и инженерия</div><div style="font-size:11px;opacity:.7">Пересчитывается автоматически при смене фасада, кухни и пола</div></div><div class="sum">${fmtRub(total)}</div></div>`;
+  html += `<div class="bom-total"><div><div style="font-size:12px;opacity:.85">Итого материалы и выбранная мебель (goods_only_approximate)</div><div style="font-size:11px;opacity:.7">Без строительных работ, доставки и монтажа · пересчитывается при каждой замене</div></div><div class="sum">${fmtRub(total)}</div></div>`;
   document.getElementById('bom-content').innerHTML = html;
 }
 
 // ============================================================================
-// 11. LOAD HDRI + SCULTA BARNHOUSE GLB + ALL CC0 HERO MODELS
+// 11. LOAD HDRI + GROUNDED SKYBOX + CYCLES-LIT GLB + SCULPTED CATALOG + TREES
 // ============================================================================
 const loaderStatus = document.getElementById('loader-status');
 const loaderEl = document.getElementById('loader');
 
 async function initScene() {
   try {
-    loaderStatus.textContent = 'Загрузка дневного HDRI-освещения…';
+    loaderStatus.textContent = 'Загрузка HDRI и GroundedSkybox (окружение)…';
     await new Promise((resolve) => {
       new RGBELoader().load('./assets/hdri/autumn_park.hdr', (hdr) => {
         hdr.mapping = THREE.EquirectangularReflectionMapping;
         dayBgTex = hdr;
         dayEnvTex = pmrem.fromEquirectangular(hdr).texture;
         scene.environment = dayEnvTex;
-        scene.background = dayBgTex;
-        scene.backgroundBlurriness = 0.06;
-        scene.backgroundIntensity = 0.95;
-        scene.environmentIntensity = 0.85;
+        scene.environmentIntensity = 0.56;
+        // Real GroundedSkybox puts the Barnhouse directly inside the sunlit park meadow!
+        skyboxMesh = new GroundedSkybox(hdr, 12, 68, 64);
+        skyboxMesh.position.set(3.85, 12 - 0.455, -4.5);
+        scene.add(skyboxMesh);
         resolve();
       }, undefined, () => resolve());
     });
 
-    loaderStatus.textContent = 'Загрузка архитектуры Барнхауса и 29 интерактивов…';
+    loaderStatus.textContent = 'Загрузка архитектуры с запечённым Cycles AO…';
     const gltf = await new Promise((resolve, reject) => {
-      gltfLoader.load('./barnhouse_studio.glb', resolve, undefined, reject);
+      gltfLoader.load('./barnhouse_studio_lit.glb', resolve, undefined, reject);
     });
     const root = gltf.scene;
     scene.add(root);
@@ -1368,186 +1664,82 @@ async function initScene() {
     const diningNodes = [];
     root.traverse((obj) => {
       if (obj.name && obj.name.startsWith('act_')) registerActNode(obj);
-      if (obj.name === 'dining_table' || obj.name === 'dining_pendant_metal' || obj.name === 'dining_pendant_globes') {
-        diningNodes.push(obj);
-      }
-      if (obj.isMesh) upgradeScultaMaterial(obj);
+      if (obj.name === 'dining_pendant_metal' || obj.name === 'dining_pendant_globes') diningNodes.push(obj);
+      if (obj.isMesh) upgradeArchMaterial(obj);
     });
+    for (const n of diningNodes) diningGroup.attach(n);
 
-    for (const n of diningNodes) {
-      diningGroup.attach(n);
-      if (n.name === 'dining_table') {
-        n.traverse((ch) => { if (ch.isMesh) ch.userData.catalogItem = { title: 'Обеденный стол (дуб)', roomId: 'R05', root: n }; });
-      }
-    }
+    loaderStatus.textContent = 'Расстановка мягкой мебели, штор, сантехники и деревьев…';
+    // 1) Mount all 7 live-swappable furniture slots!
+    await Promise.all(Object.keys(SLOTS).map((sid) => mountSlot(sid, SLOTS[sid].currentId)));
 
-    const scultaTags = {
-      l2_master_bed: { title: 'Мастер-кровать (мансарда)', roomId: 'R07' },
-      r04_bed_frame: { title: 'Кровать комнаты 04', roomId: 'R04' },
-      tv_console_body: { title: 'ТВ-консоль (орех)', roomId: 'R05' },
-      l2_desk: { title: 'Рабочий стол мансарды', roomId: 'R07' },
-      terrace_table: { title: 'Террасный столик', roomId: 'TER' },
-    };
-    root.traverse((obj) => {
-      if (scultaTags[obj.name]) {
-        const meta = { ...scultaTags[obj.name], root: obj };
-        obj.traverse((ch) => { if (ch.isMesh) ch.userData.catalogItem = meta; });
-      }
-    });
+    // 2) Mount dining chairs (cleanly outside 0.92m tabletop, zero collision!), curtains, decor & Nordic trees!
+    const chairJitters = [
+      { pos: [1.62, 0.002, -5.30], rotY: Math.PI / 2 + 0.05 },
+      { pos: [1.64, 0.002, -5.78], rotY: Math.PI / 2 - 0.04 },
+      { pos: [1.61, 0.002, -6.26], rotY: Math.PI / 2 + 0.06 },
+      { pos: [3.14, 0.002, -5.31], rotY: -Math.PI / 2 - 0.05 },
+      { pos: [3.12, 0.002, -5.78], rotY: -Math.PI / 2 + 0.03 },
+      { pos: [3.15, 0.002, -6.25], rotY: -Math.PI / 2 - 0.06 },
+    ];
 
-    loaderStatus.textContent = 'Расстановка CC0-мебели на 1-м этаже, мансарде и террасе…';
-    const placed = await Promise.all([
-      // --- LEVEL 1: DOUBLE-HEIGHT LIVING ROOM (05 East) ---
-      placeCC0Model({
-        id: 'sofa_03', name: 'hero_sofa',
-        pos: [4.88, 0.002, -6.00], rotY: Math.PI / 2, targetWidth: 2.34,
-        meta: { title: 'Диван 3-местный (гостиная)', roomId: 'R05' },
-      }),
-      placeCC0Model({
-        id: 'throw_pillows_01', name: 'hero_pillows_1',
-        pos: [4.86, 0.43, -5.28], rotY: Math.PI * 0.46, targetWidth: 0.54,
-      }),
-      placeCC0Model({
-        id: 'throw_pillows_01', name: 'hero_pillows_2',
-        pos: [4.86, 0.43, -6.68], rotY: Math.PI * 0.54, targetWidth: 0.54,
-      }),
-      placeCC0Model({
-        id: 'CoffeeTable_01', name: 'hero_coffee_table',
-        pos: [5.98, 0.016, -6.00], rotY: Math.PI / 2, targetWidth: 1.08,
-        meta: { title: 'Журнальный столик', roomId: 'R05' },
-      }),
-      placeCC0Model({
-        id: 'ceramic_vase_01', name: 'hero_vase_living',
-        pos: [5.95, 0.382, -5.78], rotY: 0.3, targetHeight: 0.28,
-      }),
-      placeCC0Model({
-        id: 'wooden_bowl_01', name: 'hero_bowl_living',
-        pos: [6.02, 0.382, -6.22], rotY: 0.0, targetWidth: 0.26,
-      }),
-      placeCC0Model({
-        id: 'ArmChair_01', name: 'hero_armchair_living',
-        pos: [5.52, 0.002, -7.12], rotY: Math.PI * 0.14, targetHeight: 0.88,
-        meta: { title: 'Кресло у витража', roomId: 'R05' },
-      }),
-      placeCC0Model({
-        id: 'calathea_orbifolia_01', name: 'hero_plant_living',
-        pos: [6.84, 0.002, -7.24], rotY: 0.6, targetHeight: 0.92,
-        meta: { title: 'Калатея (гостиная)', roomId: 'R05' },
-      }),
-      // Double-height chandelier hanging from 6.18m cathedral ridge (hides with roof!)
-      placeCC0Model({
-        id: 'modern_ceiling_lamp_01', name: 'hero_lamp_void', parent: roofExtras,
-        pos: [5.45, 5.45, -6.00], rotY: 0, targetHeight: 1.25, alignTop: true, noShadow: true,
-      }),
+    const extras = await Promise.all([
+      // 6 natural dining chairs (0..2 are West chairs checked against kitchen doors!)
+      ...chairJitters.map((c, idx) => placeModel({
+        url: './catalog/models/dining_chair_02/dining_chair_02_1k.gltf',
+        name: `dining_chair_${idx}`, parent: diningGroup,
+        pos: c.pos, rotY: c.rotY, targetHeight: 0.88, contactW: 0.48, contactD: 0.52,
+        meta: { title: `Обеденный стул №${idx + 1}`, roomId: 'R05' },
+      })),
 
-      // --- LEVEL 1: DINING GROUP (Movable for Live Ergonomics!) ---
-      // 3 West chairs (indices 9, 10, 11 — checked live against West kitchen sink doors!)
-      placeCC0Model({
-        id: 'WoodenChair_01', name: 'hero_chair_W1', parent: diningGroup,
-        pos: [1.68, 0.002, -5.42], rotY: Math.PI / 2, targetSize: [0.46, 0.88, 0.45],
-        meta: { title: 'Обеденный стул (запад-1)', roomId: 'R05' },
-      }),
-      placeCC0Model({
-        id: 'WoodenChair_01', name: 'hero_chair_W2', parent: diningGroup,
-        pos: [1.68, 0.002, -5.88], rotY: Math.PI / 2, targetSize: [0.46, 0.88, 0.45],
-        meta: { title: 'Обеденный стул (запад-2)', roomId: 'R05' },
-      }),
-      placeCC0Model({
-        id: 'WoodenChair_01', name: 'hero_chair_W3', parent: diningGroup,
-        pos: [1.68, 0.002, -6.34], rotY: Math.PI / 2, targetSize: [0.46, 0.88, 0.45],
-        meta: { title: 'Обеденный стул (запад-3)', roomId: 'R05' },
-      }),
-      // 3 East chairs
-      placeCC0Model({
-        id: 'WoodenChair_01', name: 'hero_chair_E1', parent: diningGroup,
-        pos: [2.96, 0.002, -5.42], rotY: -Math.PI / 2, targetSize: [0.46, 0.88, 0.45],
-        meta: { title: 'Обеденный стул (восток-1)', roomId: 'R05' },
-      }),
-      placeCC0Model({
-        id: 'WoodenChair_01', name: 'hero_chair_E2', parent: diningGroup,
-        pos: [2.96, 0.002, -5.88], rotY: -Math.PI / 2, targetSize: [0.46, 0.88, 0.45],
-        meta: { title: 'Обеденный стул (восток-2)', roomId: 'R05' },
-      }),
-      placeCC0Model({
-        id: 'WoodenChair_01', name: 'hero_chair_E3', parent: diningGroup,
-        pos: [2.96, 0.002, -6.34], rotY: -Math.PI / 2, targetSize: [0.46, 0.88, 0.45],
-        meta: { title: 'Обеденный стул (восток-3)', roomId: 'R05' },
-      }),
-      placeCC0Model({
-        id: 'tea_set_01', name: 'hero_tea_set', parent: diningGroup,
-        pos: [2.32, 0.758, -5.66], rotY: 0.4, targetHeight: 0.16,
-      }),
-      placeCC0Model({
-        id: 'ceramic_vase_02', name: 'hero_vase_dining', parent: diningGroup,
-        pos: [2.32, 0.758, -6.12], rotY: 0.0, targetHeight: 0.25,
-      }),
-      placeCC0Model({
-        id: 'anthurium_botany_01', name: 'hero_plant_kitchen',
-        pos: [0.26, 0.885, -5.62], rotY: 1.2, targetHeight: 0.40,
-      }),
+      // Living Room Lived-In Decor (zero collisions with walls, sofa, stairs, or curtains!)
+      placeModel({ url: './catalog/models/book_encyclopedia_set_01/book_encyclopedia_set_01_1k.gltf', pos: [6.10, 0.355, -5.92], rotY: 0.4, targetHeight: 0.19 }),
+      placeModel({ url: './assets/models/ceramic_vase_01/ceramic_vase_01_1k.gltf', pos: [5.90, 0.355, -5.72], rotY: 0.2, targetHeight: 0.26 }),
+      placeModel({ url: './catalog/models/wicker_basket_01/wicker_basket_01_1k.gltf', pos: [6.95, 0.018, -4.82], rotY: 0.3, targetWidth: 0.32, contactW: 0.34, contactD: 0.30 }),
+      // Compact botanical plant neatly in the NE niche between TV console and North window (zero wall/curtain/TV overlap!)
+      placeModel({ url: './catalog/models/potted_plant_02/potted_plant_02_1k.gltf', pos: [7.06, 0.002, -7.34], rotY: 0.5, targetHeight: 0.34, contactW: 0.38, contactD: 0.38, meta: { title: 'Комнатное растение (Гостиная)', roomId: 'R05' } }),
+      // Sculptural ottoman placed cleanly in Room 04 beside the South window (clear of door & wardrobe!)
+      placeModel({ url: './assets/models/Ottoman_01/Ottoman_01_1k.gltf', pos: [4.86, 0.002, -1.24], rotY: Math.PI * 0.12, targetHeight: 0.38, contactW: 0.56, contactD: 0.42 }),
 
-      // --- NORTH TIMBER TERRACE (16.95 m2) ---
-      placeCC0Model({
-        id: 'ArmChair_01', name: 'hero_terrace_chair_L',
-        pos: [2.92, 0.002, -9.35], rotY: Math.PI * 0.46, targetHeight: 0.88,
-        meta: { title: 'Террасное кресло Л', roomId: 'TER' },
-      }),
-      placeCC0Model({
-        id: 'ArmChair_01', name: 'hero_terrace_chair_R',
-        pos: [4.78, 0.002, -9.35], rotY: -Math.PI * 0.46, targetHeight: 0.88,
-        meta: { title: 'Террасное кресло П', roomId: 'TER' },
-      }),
-      placeCC0Model({
-        id: 'calathea_orbifolia_01', name: 'hero_terrace_plant_L',
-        pos: [1.08, 0.44, -10.12], rotY: 0.2, targetHeight: 0.76,
-      }),
-      placeCC0Model({
-        id: 'anthurium_botany_01', name: 'hero_terrace_plant_R',
-        pos: [6.62, 0.44, -10.12], rotY: -0.4, targetHeight: 0.68,
-      }),
+      // Dining table tea set & vase + compact kitchen countertop plant (inside X > 0.45, clear of West wall!)
+      placeModel({ url: './assets/models/tea_set_01/tea_set_01_1k.gltf', parent: diningGroup, pos: [2.38, 0.752, -5.56], rotY: 0.4, targetHeight: 0.16 }),
+      placeModel({ url: './assets/models/ceramic_vase_02/ceramic_vase_02_1k.gltf', parent: diningGroup, pos: [2.38, 0.752, -6.02], rotY: 0.0, targetHeight: 0.24 }),
+      placeModel({ url: './catalog/models/potted_plant_02/potted_plant_02_1k.gltf', pos: [0.64, 0.898, -6.34], rotY: 0.9, targetHeight: 0.22 }),
 
-      // --- ROOM 04 (1ST FLOOR BEDROOM) ---
-      placeCC0Model({
-        id: 'anthurium_botany_01', name: 'hero_plant_r04',
-        pos: [4.72, 0.002, -0.78], rotY: 0.5, targetHeight: 0.74,
-        meta: { title: 'Антуриум (комната 04)', roomId: 'R04' },
-      }),
+      // Organic Floor-to-Ceiling Linen Curtains (framing panoramic Living window + Room 04 — 100% clear of patio door & fridge!)
+      placeModel({ url: './catalog/blender/curtain_linen_tall.glb', pos: [4.02, 0.002, -7.53], rotY: 0, targetHeight: 2.86 }),
+      placeModel({ url: './catalog/blender/curtain_linen_tall.glb', pos: [6.36, 0.002, -7.54], rotY: 0, targetHeight: 2.86 }),
+      placeModel({ url: './catalog/blender/curtain_linen_tall.glb', pos: [4.84, 0.002, -0.47], rotY: 0, targetHeight: 2.82 }),
 
-      // --- LEVEL 2 MANSARD MASTER BEDROOM (parent: level2Extras -> hides in L1 Cutaway!) ---
-      placeCC0Model({
-        id: 'ArmChair_01', name: 'hero_mansard_armchair', parent: level2Extras,
-        pos: [1.45, 3.122, -1.68], rotY: Math.PI * 0.32, targetHeight: 0.88,
-        meta: { title: 'Кресло для чтения (мансарда)', roomId: 'R07' },
-      }),
-      placeCC0Model({
-        id: 'Ottoman_01', name: 'hero_mansard_ottoman', parent: level2Extras,
-        pos: [2.04, 3.122, -1.36], rotY: Math.PI * 0.32, targetHeight: 0.41,
-        meta: { title: 'Пуф мансарды', roomId: 'R07' },
-      }),
-      placeCC0Model({
-        id: 'WoodenChair_01', name: 'hero_mansard_deskchair', parent: level2Extras,
-        pos: [6.05, 3.122, -1.64], rotY: 0, targetSize: [0.46, 0.88, 0.45],
-        meta: { title: 'Рабочий стул мансарды', roomId: 'R07' },
-      }),
-      placeCC0Model({
-        id: 'anthurium_botany_01', name: 'hero_mansard_plant', parent: level2Extras,
-        pos: [0.96, 3.122, -0.92], rotY: 0.9, targetHeight: 0.72,
-      }),
-      placeCC0Model({
-        id: 'ceramic_vase_02', name: 'hero_mansard_vase', parent: level2Extras,
-        pos: [2.66, 3.58, -3.12], rotY: 0.2, targetHeight: 0.22,
-      }),
-      placeCC0Model({
-        id: 'wooden_bowl_01', name: 'hero_mansard_bowl', parent: level2Extras,
-        pos: [5.04, 3.58, -3.12], rotY: 0.0, targetWidth: 0.22,
-      }),
-      placeCC0Model({
-        id: 'modern_ceiling_lamp_01', name: 'hero_lamp_mansard', parent: roofExtras,
-        pos: [3.85, 6.18, -2.10], rotY: 0, targetHeight: 0.95, alignTop: true, noShadow: true,
-      }),
+      // Sculptural Wall-Hung Ceramic Toilet + Concealed Cistern & Geberit Plate (Bathroom 03, flush against North wall Z=-3.34, facing +Z!)
+      placeModel({ url: './catalog/blender/toilet_modern.glb?v=2', pos: [0.95, 0.002, -3.00], rotY: 0, targetHeight: 1.17, contactW: 0.50, contactD: 0.68, meta: { title: 'Подвесной унитаз + инсталляция Geberit', roomId: 'R03' } }),
+
+      // Mansard extras (Desk chair clear of desk + ottoman clear of chair + tall Pachira in spacious NW corner!)
+      placeModel({ url: './catalog/models/dining_chair_02/dining_chair_02_1k.gltf', parent: level2Extras, pos: [6.05, 3.122, -1.78], rotY: 0.06, targetHeight: 0.88, contactW: 0.48, contactD: 0.52 }),
+      placeModel({ url: './assets/models/Ottoman_01/Ottoman_01_1k.gltf', parent: level2Extras, pos: [2.28, 3.122, -1.16], rotY: Math.PI * 0.28, targetHeight: 0.38, contactW: 0.56, contactD: 0.42 }),
+      placeModel({ url: './catalog/models/pachira_aquatica_01/pachira_aquatica_01_1k.gltf', parent: level2Extras, pos: [1.02, 3.122, -2.92], rotY: 0.9, targetHeight: 1.38, contactW: 0.52, contactD: 0.52, meta: { title: 'Пахира (Мансарда 07)', roomId: 'R07' } }),
+      placeModel({ url: './assets/models/ceramic_vase_02/ceramic_vase_02_1k.gltf', parent: level2Extras, pos: [2.66, 3.58, -3.12], rotY: 0.2, targetHeight: 0.22 }),
+      placeModel({ url: './assets/models/wooden_bowl_01/wooden_bowl_01_1k.gltf', parent: level2Extras, pos: [5.04, 3.58, -3.12], rotY: 0.0, targetWidth: 0.22 }),
+
+      // Ceiling Chandeliers (hide with roof!)
+      placeModel({ url: './assets/models/modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf', parent: roofExtras, pos: [5.45, 5.45, -5.82], targetHeight: 1.25, alignTop: true, noShadow: true }),
+      placeModel({ url: './assets/models/modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf', parent: roofExtras, pos: [3.85, 6.18, -2.10], targetHeight: 0.95, alignTop: true, noShadow: true }),
+
+      // North Terrace Furniture & Planter Botanicals (sized cleanly inside planters!)
+      placeModel({ url: './catalog/models/modern_arm_chair_01/modern_arm_chair_01_1k.gltf', pos: [2.92, 0.002, -9.35], rotY: Math.PI * 0.46, targetHeight: 0.84, contactW: 0.72, contactD: 0.76 }),
+      placeModel({ url: './catalog/models/modern_arm_chair_01/modern_arm_chair_01_1k.gltf', pos: [4.78, 0.002, -9.35], rotY: -Math.PI * 0.46, targetHeight: 0.84, contactW: 0.72, contactD: 0.76 }),
+      placeModel({ url: './catalog/models/potted_plant_02/potted_plant_02_1k.gltf', pos: [1.08, 0.44, -10.12], rotY: 0.2, targetHeight: 0.46 }),
+      placeModel({ url: './catalog/models/potted_plant_02/potted_plant_02_1k.gltf', pos: [6.62, 0.44, -10.12], rotY: -0.6, targetHeight: 0.44 }),
+      placeModel({ url: './catalog/models/pachira_aquatica_01/pachira_aquatica_01_1k.gltf', pos: [1.35, 0.002, -8.65], rotY: 0.4, targetHeight: 1.48, contactW: 0.50, contactD: 0.50, meta: { title: 'Пахира (Терраса)', roomId: 'TER' } }),
+
+      // Lightweight Sculpted Nordic Spruce Trees framing the Barnhouse outdoors (33 KB -> instant mobile load!)
+      placeModel({ url: './catalog/blender/nordic_spruce.glb', parent: siteGroup, pos: [-4.2, -0.45, -9.5], rotY: 0.4, targetHeight: 6.8 }),
+      placeModel({ url: './catalog/blender/nordic_spruce.glb', parent: siteGroup, pos: [11.6, -0.45, -10.2], rotY: 1.7, targetHeight: 7.4 }),
+      placeModel({ url: './catalog/blender/nordic_spruce.glb', parent: siteGroup, pos: [12.4, -0.45, -2.5], rotY: 2.6, targetHeight: 5.8 }),
+      placeModel({ url: './catalog/blender/nordic_spruce.glb', parent: siteGroup, pos: [-3.8, -0.45, 2.8], rotY: 0.9, targetHeight: 6.4 }),
     ]);
 
-    westDiningChairs = [placed[9], placed[10], placed[11]].filter(Boolean);
+    westDiningChairs = [extras[0], extras[1], extras[2]].filter(Boolean);
 
     buildDimensionsLayer();
     buildErgonomicsLayer();
@@ -1567,7 +1759,7 @@ async function initScene() {
 }
 
 // ============================================================================
-// 12. POINTER INTERACTION (HOVER, CLICK TO OPEN 29 ELEMENTS OR MEASURE)
+// 12. POINTER INTERACTION (CLICK DOORS TO OPEN | CLICK FURNITURE TO SWAP OR MEASURE)
 // ============================================================================
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
@@ -1586,9 +1778,10 @@ function getHit(clientX, clientY) {
   const hits = raycaster.intersectObjects(scene.children, true);
   for (const h of hits) {
     if (!isObjVisibleInTree(h.object)) continue;
+    if (h.object.name === '__contact_shadow') continue;
     let skip = false, p = h.object;
     while (p) {
-      if (p === layerGroups.dims || p === layerGroups.ergo || p === layerGroups.elec || p === layerGroups.plumb || p === selectionBoxHelper || p === siteGroup) {
+      if (p === layerGroups.dims || p === layerGroups.ergo || p === layerGroups.elec || p === layerGroups.plumb || p === selectionBoxHelper || p === siteGroup || p === skyboxMesh) {
         skip = true; break;
       }
       p = p.parent;
@@ -1596,6 +1789,7 @@ function getHit(clientX, clientY) {
     if (skip) continue;
     if (h.object.userData.interactive) return { kind: 'interactive', data: h.object.userData.interactive };
     if (layerState.dims && h.object.userData.catalogItem) return { kind: 'measure', data: h.object.userData.catalogItem };
+    if (h.object.userData.swapSlotId) return { kind: 'swap', data: h.object.userData.swapSlotId };
     if (h.object.isMesh && (!h.object.material || !h.object.material.transparent)) return null;
   }
   return null;
@@ -1607,9 +1801,13 @@ renderer.domElement.addEventListener('pointermove', (e) => {
     container.classList.add('hover-interactive');
     tooltip.style.left = e.clientX + 'px';
     tooltip.style.top = e.clientY + 'px';
-    tooltip.innerHTML = hit.kind === 'interactive'
-      ? `${hit.data.title}<small>${hit.data.isOpen ? 'Клик — закрыть' : 'Клик — открыть'}</small>`
-      : `📐 ${hit.data.title}<small>Клик — показать размеры и отступы</small>`;
+    if (hit.kind === 'interactive') {
+      tooltip.innerHTML = `${hit.data.title}<small>${hit.data.isOpen ? 'Клик — закрыть' : 'Клик — открыть'}</small>`;
+    } else if (hit.kind === 'swap') {
+      tooltip.innerHTML = `🪑 ${SLOTS[hit.data].title}<small>Клик — заменить модель в каталоге</small>`;
+    } else {
+      tooltip.innerHTML = `📐 ${hit.data.title}<small>Клик — показать размеры и отступы</small>`;
+    }
     tooltip.classList.add('show');
   } else {
     container.classList.remove('hover-interactive');
@@ -1626,6 +1824,8 @@ renderer.domElement.addEventListener('pointerup', (e) => {
     hit.data.isOpen = !hit.data.isOpen;
     hit.data.target = hit.data.isOpen ? 1 : 0;
     updateOpenCounter();
+  } else if (hit.kind === 'swap') {
+    openSwapDrawer(hit.data, false);
   } else if (hit.kind === 'measure') {
     selectFurnitureForMeasure(hit.data);
   }
@@ -1654,6 +1854,11 @@ function toggleLayer(key, btnId, activeClass) {
   }
 }
 
+document.getElementById('btn-catalog').addEventListener('click', () => {
+  if (swapSheet.classList.contains('open')) closeSwapDrawer();
+  else openSwapDrawer(activeSwapSlotId, false);
+});
+document.getElementById('btn-close-swap').addEventListener('click', closeSwapDrawer);
 document.getElementById('btn-layer-dims').addEventListener('click', () => toggleLayer('dims', 'btn-layer-dims', 'active'));
 document.getElementById('btn-layer-ergo').addEventListener('click', () => toggleLayer('ergo', 'btn-layer-ergo', 'active-warn'));
 document.getElementById('btn-layer-elec').addEventListener('click', () => toggleLayer('elec', 'btn-layer-elec', 'active-blue'));
@@ -1665,21 +1870,16 @@ document.getElementById('btn-cut-mode').addEventListener('click', () => {
   cutOverride = order[(order.indexOf(cutOverride) + 1) % order.length];
   applyCutVisibility();
 });
-
 document.getElementById('btn-test-kitchen').addEventListener('click', () => {
   const next = !(kitchenSinkDoorR && kitchenSinkDoorR.isOpen);
   [kitchenSinkDoorR, kitchenSinkDoorL].forEach((d) => { if (d) { d.isOpen = next; d.target = next ? 1 : 0; } });
   updateOpenCounter();
 });
-
 document.getElementById('btn-optimize-dining').addEventListener('click', () => {
   diningAnim.optimized = !diningAnim.optimized;
   diningAnim.targetX = diningAnim.optimized ? 0.52 : 0.0;
-  document.getElementById('btn-optimize-dining').textContent = diningAnim.optimized
-    ? '↩️ Вернуть исходную расстановку стола'
-    : '✨ Оптимизировать расстановку стола';
+  document.getElementById('btn-optimize-dining').textContent = diningAnim.optimized ? '↩️ Вернуть исходную расстановку' : '✨ Оптимизировать расстановку стола';
 });
-
 document.getElementById('btn-clear-meas').addEventListener('click', clearSelectionMeasure);
 document.getElementById('btn-open-all').addEventListener('click', () => { interactives.forEach((it) => { it.isOpen = true; it.target = 1; }); updateOpenCounter(); });
 document.getElementById('btn-close-all').addEventListener('click', () => { interactives.forEach((it) => { it.isOpen = false; it.target = 0; }); updateOpenCounter(); });
@@ -1689,19 +1889,20 @@ document.getElementById('btn-toggle-dock').addEventListener('click', () => {
 });
 document.querySelectorAll('[data-cam]').forEach((b) => b.addEventListener('click', () => goToCamera(b.dataset.cam)));
 
-function wireSwatches(id, cb) {
-  const box = document.getElementById(id);
-  box.querySelectorAll('.swatch').forEach((sw) => {
-    sw.addEventListener('click', () => {
-      box.querySelectorAll('.swatch').forEach((s) => s.classList.remove('selected'));
-      sw.classList.add('selected');
-      cb(sw.dataset.val, sw.dataset.name);
+function wireSelector(containerId, itemSelector, cb) {
+  const box = document.getElementById(containerId);
+  box.querySelectorAll(itemSelector).forEach((el) => {
+    el.addEventListener('click', () => {
+      box.querySelectorAll(itemSelector).forEach((s) => s.classList.remove('selected'));
+      el.classList.add('selected');
+      cb(el.dataset.val, el.dataset.name);
     });
   });
 }
-wireSwatches('sw-facade', applyFacadeFinish);
-wireSwatches('sw-kitchen', applyKitchenFinish);
-wireSwatches('sw-floor', applyFloorFinish);
+wireSelector('sw-facade-style', '.pill-opt', applyCaseworkFacadeStyle);
+wireSelector('sw-facade', '.swatch', applyFacadeFinish);
+wireSelector('sw-kitchen', '.swatch', applyKitchenFinish);
+wireSelector('sw-floor', '.swatch', applyFloorFinish);
 
 const wireModal = (openBtn, closeBtn, modalId) => {
   const m = document.getElementById(modalId);
@@ -1752,11 +1953,8 @@ function animate() {
   if (anyMoved || layerState.ergo) updateLiveErgonomics();
 
   controls.update();
-  if (isMobile && !isEvening) {
-    renderer.render(scene, camera);
-  } else {
-    composer.render();
-  }
+  if (isMobile && !isEvening) renderer.render(scene, camera);
+  else composer.render();
 
   const w = window.innerWidth, h = window.innerHeight;
   for (const b of projectedBadges) {
@@ -1774,8 +1972,11 @@ function animate() {
 
 window.addEventListener('resize', () => {
   const w = window.innerWidth, h = window.innerHeight;
-  camera.aspect = w / h; camera.updateProjectionMatrix();
-  renderer.setSize(w, h); composer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.fov = calcAdaptiveVFov(CAMERAS[currentCamKey].hFov, w / h);
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+  composer.setSize(w, h);
 });
 
 initScene();
